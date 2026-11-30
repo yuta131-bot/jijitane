@@ -1,6 +1,6 @@
 {
  "site": "https://jijitane.com",
- "generated_at": "2026-11-30T02:47:44.901Z",
+ "generated_at": "2026-11-30T03:52:10.219Z",
  "period": {
   "this_week": [
    "2026-11-23",
@@ -559,7 +559,7 @@
     },
     {
      "date": "2026-11-30",
-     "impressions": 50,
+     "impressions": 59,
      "likes": 0,
      "reposts": 0,
      "replies": 1,
@@ -712,7 +712,7 @@
     },
     {
      "date": "2026-11-30",
-     "views": 12,
+     "views": 17,
      "likes": 0,
      "replies": 0,
      "reposts": 0,
@@ -739,7 +739,7 @@
   },
   "instagram": {
    "followers": 79,
-   "media_count": 87,
+   "media_count": 88,
    "posts": [
     {
      "date": "2026-11-16",
@@ -894,6 +894,17 @@
      "saved": 0,
      "shares": 0,
      "total_interactions": 0
+    },
+    {
+     "date": "2026-11-30",
+     "kind": "朝のまとめ",
+     "views": 1,
+     "reach": 0,
+     "likes": 0,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0
     }
    ],
    "this_week": {
@@ -960,7 +971,7 @@
   "youtube": {
    "subscribers": 1,
    "total_views": 41,
-   "video_count": 62,
+   "video_count": 63,
    "posts": [
     {
      "date": "2026-11-16",
@@ -1147,6 +1158,13 @@
     {
      "date": "2026-11-29",
      "title": "【中学受験・保護者の方へ】11月29日の時事3本｜台湾の地方選挙、与党が9県市で勝つ ほか #shorts",
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "date": "2026-11-30",
+     "title": "【中学受験・保護者の方へ】11月30日の時事3本｜スペイン総選挙、右派が過半数へ ほか #shorts",
      "views": 0,
      "likes": 0,
      "comments": 0
