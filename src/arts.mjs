@@ -183,6 +183,21 @@ export const ARTS = {
       '<ellipse cx="21" cy="124" rx="8" ry="2.6" fill="#C2C4CE"/><ellipse cx="42" cy="125" rx="7" ry="2.2" fill="#B5B7C2"/><circle cx="16" cy="117" r="1.6" fill="#D7D8E0"/><circle cx="45" cy="118" r="1.3" fill="#D7D8E0"/><circle cx="12" cy="121" r="1.1" fill="#D7D8E0"/>',
     ].join('');
   } },
+  // クロマグロ（左向き）：背は濃い青、おなかは銀白。背びれ・小離鰭（こばなれびれ）・三日月形の尾びれ。海の中に置く
+  tuna: { W: 240, H: 90, f: () => [
+    '<defs><linearGradient id="tnB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3A6B"/><stop offset=".42" stop-color="#2F6AA8"/><stop offset=".62" stop-color="#9DB9D3"/><stop offset="1" stop-color="#EAF1F7"/></linearGradient></defs>',
+    '<path d="M200 40C214 36 226 24 237 6C231 28 231 42 233 46C231 50 231 64 237 86C226 68 214 54 200 50Z" fill="#1B3A6B"/>',
+    '<path d="M86 21Q98 1 116 20Z" fill="#1B3A6B"/>',
+    '<path d="M136 22Q147 8 160 24Z" fill="#F2C94C" stroke="#C9A021" stroke-width=".6"/>',
+    '<path d="M140 70Q150 82 163 68Z" fill="#F2C94C" stroke="#C9A021" stroke-width=".6"/>',
+    '<path d="M170 31l5-8 3 9zM179 34l5-8 3 9zM188 37l5-7 3 9zM170 60l5 8 3-9zM179 57l5 8 3-9zM188 54l5 7 3-9z" fill="#F2C94C" stroke="#C9A021" stroke-width=".5" stroke-linejoin="round"/>',
+    '<path d="M10 46C30 22 80 13 130 19C165 23 190 36 205 44C190 52 165 67 130 71C80 77 30 69 10 46Z" fill="url(#tnB)"/>',
+    '<path d="M30 45Q110 41 200 45" fill="none" stroke="#BFD8EE" stroke-width="1" opacity=".55"/>',
+    '<path d="M46 34Q53 46 46 60" fill="none" stroke="#12294F" stroke-width="1.4" opacity=".55"/>',
+    '<path d="M10 46L23 50" stroke="#12294F" stroke-width="1.4" fill="none"/>',
+    '<path d="M74 52Q82 66 104 73Q94 56 82 48Z" fill="#1B3A6B" opacity=".9"/>',
+    '<circle cx="30" cy="42" r="5" fill="#fff"/><circle cx="29" cy="42" r="2.8" fill="#111"/>'
+  ].join('') },
   ship: { W: 300, H: 118, f: () => {
     const wave = (y, a) => { let d = `M0 ${y}`; d += ` Q12 ${y - a} 25 ${y}`; for (let i = 1; i < 12; i++) d += ` T${25 * (i + 1)} ${y}`; return d; };
     const cols = ['#E5484D', '#F2B441', '#3E9B6E', '#5B7DB1', '#E8833A', '#8E6BBF'];
