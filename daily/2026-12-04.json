@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-04",
+ "recorded_at": "2026-12-04T01:07:18.695Z",
+ "errors": {
+  "youtube": "キーまたはハンドルなし"
+ },
+ "alerts": [
+  "X の自動投稿の最終記録が 2026-12-02 です。2日以上止まっている可能性があります。"
+ ],
+ "pv": {
+  "date": "2026-12-03",
+  "pageviews": 68,
+  "visits": 54,
+  "jp": {
+   "pageviews": 65,
+   "visits": 51
+  }
+ },
+ "countries": [
+  {
+   "country": "JP",
+   "pageviews": 65
+  },
+  {
+   "country": "SE",
+   "pageviews": 2
+  },
+  {
+   "country": "US",
+   "pageviews": 1
+  }
+ ],
+ "followers": {
+  "x": 10,
+  "threads": 4,
+  "instagram": 83,
+  "line": 6
+ }
+}
