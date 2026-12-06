@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-06",
+ "recorded_at": "2026-12-06T07:37:05.421Z",
+ "errors": {
+  "youtube": "キーまたはハンドルなし"
+ },
+ "alerts": [],
+ "pv": {
+  "date": "2026-12-05",
+  "pageviews": 54,
+  "visits": 34,
+  "jp": {
+   "pageviews": 35,
+   "visits": 15
+  }
+ },
+ "countries": [
+  {
+   "country": "JP",
+   "pageviews": 35
+  },
+  {
+   "country": "CN",
+   "pageviews": 15
+  },
+  {
+   "country": "IE",
+   "pageviews": 2
+  },
+  {
+   "country": "US",
+   "pageviews": 2
+  }
+ ],
+ "followers": {
+  "x": 10,
+  "threads": 4,
+  "instagram": 88,
+  "line": 6
+ }
+}
