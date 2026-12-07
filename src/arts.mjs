@@ -228,6 +228,30 @@ export const ARTS = {
     '<rect x="13" y="136" width="64" height="20" rx="10" fill="#4FA3E0"/><rect x="31" y="144" width="28" height="4" rx="2" fill="#fff" opacity=".85"/>',
     '<circle cx="82" cy="16" r="12" fill="#E5484D" stroke="#fff" stroke-width="2"/><text x="82" y="22" font-size="16" font-weight="bold" text-anchor="middle" fill="#fff">?</text>'
   ].join('') },
+  // ピューマ（右向きに歩く姿。長い尾・四本の足・耳・ひげ。地面は y=76）：動物・野生動物・自然・保護の図
+  puma: { W: 150, H: 80, f: () => [
+    '<defs><linearGradient id="pmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C79B62"/><stop offset=".7" stop-color="#D4AE7C"/><stop offset="1" stop-color="#EBDABB"/></linearGradient></defs>',
+    '<ellipse cx="76" cy="77" rx="54" ry="3" fill="#000" opacity=".2"/>',
+    '<path d="M32 36C14 36 4 48 6 62" fill="none" stroke="#C79B62" stroke-width="8" stroke-linecap="round"/><circle cx="6" cy="62" r="4.6" fill="#5E432B"/>',
+    '<path d="M54 50Q56 63 58 72M92 50Q91 63 89 72" fill="none" stroke="#A67E4B" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="60" cy="74" rx="6.5" ry="3.4" fill="#A67E4B"/><ellipse cx="88" cy="74" rx="6.5" ry="3.4" fill="#A67E4B"/>',
+    '<path d="M30 36C40 24 78 22 102 28C112 30 118 36 118 44C118 54 108 58 98 58L48 58C36 58 26 50 30 36Z" fill="url(#pmB)"/>',
+    '<path d="M44 52Q36 63 28 72M104 52Q110 63 117 72" fill="none" stroke="#C79B62" stroke-width="8.5" stroke-linecap="round"/><ellipse cx="25" cy="74" rx="7" ry="3.6" fill="#C79B62"/><ellipse cx="120" cy="74" rx="7" ry="3.6" fill="#C79B62"/>',
+    '<path d="M104 28C112 20 120 18 124 22L126 42C118 46 110 44 104 40Z" fill="#CFA871"/>',
+    '<ellipse cx="131" cy="31" rx="11.5" ry="10.5" fill="#D8B584"/>',
+    '<path d="M123 22L125 9L132 20ZM132 20L139 10L140 23Z" fill="#B58A57"/><path d="M125 20L126 13L129 20ZM134 20L138 14L138 21Z" fill="#E6B7A0"/>',
+    '<ellipse cx="139" cy="35" rx="7.5" ry="5.6" fill="#F1E4CA"/><ellipse cx="144" cy="32.6" rx="2.2" ry="1.7" fill="#5A3A2A"/><path d="M139 36Q142 38.5 145 36.5" fill="none" stroke="#5A3A2A" stroke-width="1"/>',
+    '<path d="M134 24Q137 28 134 33" fill="none" stroke="#8F6D44" stroke-width="1.4"/><circle cx="134.5" cy="28" r="2.3" fill="#1F1A14"/><circle cx="135.2" cy="27.3" r=".8" fill="#fff"/>',
+    '<path d="M141 33L152 30M141 34.5L152 35" stroke="#fff" stroke-width=".7" opacity=".8"/>'
+  ].join('') },
+  // 乗用車（右向き・横から。color で車体の色）：道路・高速道路・交通・ガソリン・EV の図。部品の一番下が地面（y=34付近）
+  car: { W: 72, H: 36, f: (a) => {
+    const c = a.color || '#E5484D';
+    return '<ellipse cx="36" cy="34" rx="33" ry="2.6" fill="#000" opacity=".25"/>'
+      + `<path d="M3 25V19C3 15 6 13.5 10 13L18 12L25 4.5C27 2.8 29 2 32 2H47C51 2 54 3.6 56 6.4L61 12.5C65 13 69 15 69.5 19V25Z" fill="${c}" stroke="rgba(0,0,0,.28)" stroke-width="1"/>`
+      + '<path d="M21 12L27 5.5Q28.5 4.5 31 4.5H37V12ZM40 12V4.5H47Q50 4.5 51.5 6.5L56 12Z" fill="#CFE6F7" stroke="rgba(0,0,0,.25)" stroke-width=".8"/>'
+      + '<rect x="4" y="17" width="4.5" height="3" rx="1" fill="#FF8C8C"/><rect x="64" y="17" width="5" height="3.4" rx="1" fill="#FFE79A"/><path d="M3 24H69.5" stroke="rgba(0,0,0,.25)" stroke-width="1"/>'
+      + '<circle cx="19" cy="27" r="7" fill="#1F2229"/><circle cx="19" cy="27" r="3.2" fill="#B7BDC8"/><circle cx="54" cy="27" r="7" fill="#1F2229"/><circle cx="54" cy="27" r="3.2" fill="#B7BDC8"/>';
+  } },
   ship: { W: 300, H: 118, f: () => {
     const wave = (y, a) => { let d = `M0 ${y}`; d += ` Q12 ${y - a} 25 ${y}`; for (let i = 1; i < 12; i++) d += ` T${25 * (i + 1)} ${y}`; return d; };
     const cols = ['#E5484D', '#F2B441', '#3E9B6E', '#5B7DB1', '#E8833A', '#8E6BBF'];

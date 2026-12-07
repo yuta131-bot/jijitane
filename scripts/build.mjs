@@ -22,7 +22,11 @@ const files = fs.readdirSync('content').filter((f) => /^\d{4}-\d{2}-\d{2}\.json$
 const all = files.map((f) => {
   const a = JSON.parse(fs.readFileSync(path.join('content', f), 'utf8'));
   const errs = validate(a);
-  if (errs.length) throw new Error(`${f} に問題があります:\n- ${errs.join('\n- ')}`);
+  // 地図の名前のまちがいだけは、サイト全体を止めない（その図の地図が消えるだけ）。警告を出して続ける
+  const soft = errs.filter((e) => /ベースマップ名/.test(e));
+  for (const e of soft) console.warn(`::warning::${f}: ${e}`);
+  const hard = errs.filter((e) => !soft.includes(e));
+  if (hard.length) throw new Error(`${f} に問題があります:\n- ${hard.join('\n- ')}`);
   return a;
 });
 const desc = [...all].reverse(); // 新しい順
