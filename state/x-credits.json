@@ -3,6 +3,13 @@
  "cost_per_day_usd": 0.215,
  "alert_below_usd": 3,
  "purchases": [
-  { "date": "2026-10-26", "usd": 10 }
+  {
+   "date": "2026-10-26",
+   "usd": 10
+  },
+  {
+   "date": "2026-12-01",
+   "usd": 10
+  }
  ]
 }
