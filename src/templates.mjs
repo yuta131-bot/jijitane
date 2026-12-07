@@ -66,6 +66,7 @@ function sidebar(cfg, recent) {
   <section class="box follow-box"><b>毎朝7時半に X で配信中</b><p>その日の3本とクイズが届きます。</p>
     <a class="btn" href="${esc(xUrl)}" target="_blank" rel="noopener">Xでフォロー</a>
     ${cfg.lineUrl ? `<a class="btn btn-line" href="${lineGoHref(base, 'side')}" target="_blank" rel="noopener">LINEで受け取る</a>` : ''}</section>
+  ${getFukabori().length ? `<section class="box"><h4>深掘り</h4><ul class="side-list">${getFukabori().slice(0, 3).map((f) => `<li><a href="${base}/fukabori/${f.id}.html"><span>${jpDate(f.date).short}</span>${inline(f.title)}</a></li>`).join('')}</ul><a class="more" href="${base}/fukabori/">深掘り一覧を見る →</a></section>` : ''}
   ${cfg.matomeLinks ? `<section class="box mt-side"><h4>入試の時事対策</h4>${cfg.matomeLinks.map(([u, t]) => `<a href="${base}${u}">${esc(t)}</a>`).join('')}</section>` : ''}
   ${ad(cfg, 'side', 'rect')}
   <section class="box"><h4>教科でさがす</h4><div class="subj-links"><a href="${base}/subject/rika.html" style="--c:var(--sci)">理科</a><a href="${base}/subject/shakai.html" style="--c:var(--soc)">社会</a><a href="${base}/archive.html" style="--c:var(--ink)">すべて</a></div></section>
