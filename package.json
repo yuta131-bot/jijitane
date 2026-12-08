@@ -9,6 +9,7 @@
     "check": "node scripts/factcheck.mjs"
   },
   "dependencies": {
+    "@iconify-json/noto": "1.2.10",
     "@resvg/resvg-js": "2.6.2",
     "kuromoji": "0.1.2",
     "twitter-api-v2": "1.29.1"

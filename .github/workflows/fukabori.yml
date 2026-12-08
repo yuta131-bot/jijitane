@@ -68,7 +68,7 @@ jobs:
             5. node scripts/validate-fukabori.mjs content/fukabori/${{ steps.d.outputs.date }}-<id>.json を実行し、「OK」が出るまで直してください。
             ほかのファイルは変更しないでください。
           claude_args: |
-            --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash(node scripts/validate-fukabori.mjs:*)"
+            --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash(node scripts/validate-fukabori.mjs:*),Bash(node scripts/icon-search.mjs:*)"
             --max-turns 100
 
       - name: 作った記事を見つける
@@ -162,7 +162,7 @@ jobs:
             直したら node scripts/validate-fukabori.mjs ${{ steps.f.outputs.file }} を実行し、「OK」が出るまで直してください。
             最後に、直した内容を .review/fk-${{ steps.f.outputs.id }}-fixed.md に箇条書きで書いてください（直さなかった場合は「修正なし」）。
           claude_args: |
-            --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Bash(node scripts/validate-fukabori.mjs:*)"
+            --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Bash(node scripts/validate-fukabori.mjs:*),Bash(node scripts/icon-search.mjs:*)"
             --max-turns 50
 
       - name: 直した図を撮り直して、最終チェック

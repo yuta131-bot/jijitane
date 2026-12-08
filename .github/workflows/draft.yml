@@ -93,7 +93,7 @@ jobs:
                選んだ3本とも、ほかの4本とも話題が重ならないようにし、「分野がちがうもの」「明るい話題」「入試に近い硬いもの」など、ちがう方向の候補を混ぜてください。ファイルには、この日に選んだ3本の見出しも、先頭に「## 今日の3本」として書いてください。
             ほかのファイルは変更しないでください（candidates/ のファイルは例外です）。
           claude_args: |
-            --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash(node scripts/validate.mjs:*),Bash(node scripts/dup-check.mjs:*)"
+            --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash(node scripts/validate.mjs:*),Bash(node scripts/dup-check.mjs:*),Bash(node scripts/icon-search.mjs:*)"
             --max-turns 100
 
       - name: 形のチェックと確認メモ（サブスク版）
@@ -238,7 +238,7 @@ jobs:
             直せなかったもの・迷ったものは、.review/${{ steps.d.outputs.date }}-fixed.md の末尾に「図の最終チェック：」の見出しで追記してください（直した内容も短く書く）。
             直すのは1回だけです。完璧を目指して繰り返さないでください。
           claude_args: |
-            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(node scripts/validate.mjs:*),Bash(node scripts/check-figs.mjs:*)"
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(node scripts/validate.mjs:*),Bash(node scripts/check-figs.mjs:*),Bash(node scripts/icon-search.mjs:*)"
             --max-turns 30
 
       - name: サイトが作れるか確かめる

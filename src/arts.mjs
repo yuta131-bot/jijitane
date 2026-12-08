@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // 作りおきのイラスト部品。図の中に <art name="un" x="0" y="40" width="300"/> と書くと、ここで本物の絵に置きかわる
 //   （AI に毎回ゼロから描かせると、丸や四角だけの雑な絵になりやすいので、よく出る題材は、品質をそろえた部品にしておく）
 //   部品ごとの基準サイズ W×H があり、width だけ決めれば縦横比は保たれる。色は固定色（ダークモードでも見える色）。
@@ -313,9 +314,44 @@ export const ARTS = {
   } },
 };
 const num = (v, d) => (Number.isFinite(parseFloat(v)) ? parseFloat(v) : d);
+const parseAttrs = (attrs) => Object.fromEntries([...attrs.matchAll(/([a-z-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => [m[1].toLowerCase(), m[2] ?? m[3]]));
+
+// プロが描いた絵文字イラスト集（Google の Noto Emoji、Apache-2.0）。<icon name="giraffe" x y width/> で使う（128×128、正方形）
+//   名前は scripts/icon-search.mjs で探す。動物・乗り物・食べ物・天気・国旗など約3800点。
+let ICONS = null;
+function loadIcons() {
+  if (ICONS) return ICONS;
+  try {
+    const j = JSON.parse(readFileSync(new URL('../node_modules/@iconify-json/noto/icons.json', import.meta.url), 'utf8'));
+    ICONS = { icons: j.icons, aliases: j.aliases || {}, size: j.width || 128 };
+  } catch { ICONS = { icons: {}, aliases: {}, size: 128 }; }
+  return ICONS;
+}
+export function iconBody(name) {
+  const { icons, aliases } = loadIcons();
+  const n = String(name || '').trim().toLowerCase();
+  return (icons[n] || (aliases[n] && icons[aliases[n].parent]))?.body || null;
+}
+export const iconNames = () => { const { icons, aliases } = loadIcons(); return [...Object.keys(icons), ...Object.keys(aliases)]; };
+let iconSeq = 0;
+function expandIcons(svg) {
+  return svg.replace(/<icon\b([^>]*?)\/?>(\s*<\/icon>)?/gi, (_, attrs) => {
+    const a = parseAttrs(attrs);
+    let body = iconBody(a.name);
+    if (!body) { console.warn(`::warning::イラスト icon "${a.name}" が見つからないため、図から消えました（scripts/icon-search.mjs で名前を探す）`); return ''; }
+    const k = `ic${++iconSeq}-`;  // 同じ絵を何度使っても id がぶつからないように、使うたびに id を付けかえる
+    for (const id of [...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])) {
+      const e = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      body = body.replace(new RegExp(`id="${e}"`, 'g'), `id="${k}${id}"`).replace(new RegExp(`url\\(#${e}\\)`, 'g'), `url(#${k}${id})`).replace(new RegExp(`href="#${e}"`, 'g'), `href="#${k}${id}"`);
+    }
+    const sz = loadIcons().size, w = num(a.width, 64), x = num(a.x, 0), y = num(a.y, 0);
+    const flip = String(a.flip || '').toLowerCase() === 'x' ? ` transform="translate(${sz} 0) scale(-1 1)"` : '';
+    return `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 ${sz} ${sz}" overflow="visible" aria-hidden="true"><g${flip}>${body}</g></svg>`;
+  });
+}
 export function expandArts(svg = '') {
-  return String(svg).replace(/<art\b([^>]*?)\/?>(\s*<\/art>)?/gi, (_, attrs) => {
-    const a = Object.fromEntries([...attrs.matchAll(/([a-z-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => [m[1].toLowerCase(), m[2] ?? m[3]]));
+  return expandIcons(String(svg)).replace(/<art\b([^>]*?)\/?>(\s*<\/art>)?/gi, (_, attrs) => {
+    const a = parseAttrs(attrs);
     const art = ARTS[a.name];
     if (!art) { console.warn(`::warning::部品 "${a.name}" が見つからないため、図から消えました（arts.mjs にある名前か確認）`); return ''; }
     const x = num(a.x, 0), y = num(a.y, 0), w = num(a.width, art.W), h = +(w * art.H / art.W).toFixed(1);

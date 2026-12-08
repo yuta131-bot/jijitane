@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { BASEMAPS, plain } from '../src/markup.mjs';
-import { ARTS } from '../src/arts.mjs';
+import { ARTS, iconBody } from '../src/arts.mjs';
 
 // 引数が日付なら毎日の号、.json のファイルなら「深掘り」（sections を news のように扱う）
 const arg = process.argv[2];
@@ -42,6 +42,10 @@ a.news.forEach((n, i) => {
   for (const m of svg.matchAll(/<art\b([^>]*)\/?>/gi)) {
     const at = attrsOf(m[1]);
     if (!ARTS[at.name]) out.push({ news: no, claim: `部品 art「${at.name}」`, verdict: 'wrong', detail: '名前が arts.mjs にないため、図から消えています。', fix: `名前を ${Object.keys(ARTS).join(' / ')} のどれかにする` });
+  }
+  for (const m of svg.matchAll(/<icon\b([^>]*)\/?>/gi)) {
+    const at = attrsOf(m[1]);
+    if (!iconBody(at.name)) out.push({ news: no, claim: `イラスト icon「${at.name}」`, verdict: 'wrong', detail: 'イラスト集にない名前のため、図から消えています。', fix: 'node scripts/icon-search.mjs で探した名前にする。なければ絵を使わない' });
   }
   if (!/<basemap\b/i.test(svg)) {
     const places = new Set(texts.join(' ').match(/北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄/g) || []);
