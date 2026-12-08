@@ -352,3 +352,14 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino San
 .fkside small{display:block;font-size:12px;color:#5B35A8;font-weight:900}.fkside b{font-size:16px;line-height:1.5}
 .pnote .pnote-on{font-size:.85rem;color:var(--muted);font-weight:700;margin:0 0 8px}.pnote .pnote-on a{color:inherit}
 .side-list+.more{display:block;margin-top:8px;font-size:13px;font-weight:700;text-decoration:none;color:var(--sci,#2E78C7)}
+
+/* きょうのびっくり（受験と関係なく、とっつきやすい短い話題） */
+.fun{display:flex;gap:14px;align-items:center;background:var(--card);border:2px dashed var(--sci);border-radius:16px;padding:14px 16px;margin:0 0 22px}
+.fun-ic{flex:0 0 76px}
+.fun-ic svg{display:block;width:76px;height:76px}
+.fun-tx{min-width:0}
+.fun-k{margin:0 0 2px;font-size:12px;font-weight:700;color:var(--sci);letter-spacing:.08em}
+.fun h3{margin:0 0 4px;font-size:17px;line-height:1.4}
+.fun p{margin:0;font-size:15px;line-height:1.75}
+.fun small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+@media (max-width:480px){.fun{align-items:flex-start}.fun-ic{flex-basis:56px}.fun-ic svg{width:56px;height:56px}}

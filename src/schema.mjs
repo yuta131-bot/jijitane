@@ -1,4 +1,5 @@
 import { BASEMAPS } from './markup.mjs';
+import { iconBody } from './arts.mjs';
 const BASEMAP_NAMES = Object.keys(BASEMAPS);
 // 記事データの形をチェックする（AI の出力が崩れていないか）
 export function validate(a) {
@@ -72,5 +73,16 @@ export function validateMatome(m, newsKeys = null) {
     });
   }
   if (!Array.isArray(m.sources) || !m.sources.length) e.push('sources がありません');
+  if (a.fun !== undefined) {
+    const f = a.fun;
+    if (!f || typeof f !== 'object') e.push('fun はオブジェクトにしてください');
+    else {
+      for (const k of ['title', 'text', 'icon']) if (typeof f[k] !== 'string' || !f[k].trim()) e.push(`fun.${k} がありません`);
+      if (typeof f.icon === 'string' && f.icon.trim() && !iconBody(f.icon)) e.push(`fun.icon「${f.icon}」がイラスト集にありません（node scripts/icon-search.mjs で探した名前にする）`);
+      if (!/^https?:\/\//.test(f.source?.url || '') || !String(f.source?.title || '').trim()) e.push('fun.source は {title, url} で、実際に読んだ記事のURLを入れてください');
+      const len = String(f.text || '').replace(/\{([^|}]*)\|[^}]*\}/g, '$1').length;
+      if (len < 40 || len > 200) e.push(`fun.text は漢字かな合わせて40〜200字（いま${len}字）`);
+    }
+  }
   return e;
 }
