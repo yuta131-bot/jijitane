@@ -243,6 +243,28 @@ export const ARTS = {
     '<path d="M134 24Q137 28 134 33" fill="none" stroke="#8F6D44" stroke-width="1.4"/><circle cx="134.5" cy="28" r="2.3" fill="#1F1A14"/><circle cx="135.2" cy="27.3" r=".8" fill="#fff"/>',
     '<path d="M141 33L152 30M141 34.5L152 35" stroke="#fff" stroke-width=".7" opacity=".8"/>'
   ].join('') },
+  // クマムシ（左向き・横から）：ぷっくりした体、ふしのしわ、ずんぐりした8本あし（手前4・奥4）、つめ、かわいい目。ねむった生き物・細胞・乾燥の図に。地面は y=122
+  kumamushi: { W: 240, H: 130, f: () => {
+    const leg = (cx, top, fill, sw) => {
+      const b = 117;
+      return `<path d="M${cx - 9.5} ${top}C${cx - 10.5} ${top + 10} ${cx - 8} ${b - 6} ${cx - 7} ${b}H${cx + 7}C${cx + 8} ${b - 6} ${cx + 10.5} ${top + 10} ${cx + 9.5} ${top}Z" fill="${fill}" stroke="#7A6A58" stroke-width="${sw}" stroke-linejoin="round"/>`
+        + `<path d="M${cx - 7} ${b}Q${cx - 9} ${b + 4} ${cx - 11} ${b + 5.5}M${cx - 2.5} ${b}Q${cx - 3} ${b + 4.5} ${cx - 3.5} ${b + 6.5}M${cx + 2.5} ${b}Q${cx + 3} ${b + 4.5} ${cx + 3.5} ${b + 6.5}M${cx + 7} ${b}Q${cx + 9} ${b + 4} ${cx + 11} ${b + 5.5}" fill="none" stroke="#4A3F34" stroke-width="1.8" stroke-linecap="round"/>`;
+    };
+    return '<defs><radialGradient id="kmB" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#FFF6EA"/><stop offset=".6" stop-color="#EAD6BF"/><stop offset="1" stop-color="#CDB08F"/></radialGradient>'
+      + '<linearGradient id="kmL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBD9C3"/><stop offset="1" stop-color="#D2B795"/></linearGradient></defs>'
+      + '<ellipse cx="128" cy="121.5" rx="104" ry="5" fill="#000" opacity=".2"/>'
+      + [91, 130, 169, 203].map((x) => leg(x, 86, '#C9AC88', 1.4)).join('')
+      + [72, 110, 150, 186].map((x) => leg(x, 82, 'url(#kmL)', 1.8)).join('')
+      + '<path d="M40 70C40 38 82 18 132 18C188 18 224 40 224 74C224 94 192 98 142 98H90C58 98 40 90 40 70Z" fill="url(#kmB)" stroke="#7A6A58" stroke-width="2.2" stroke-linejoin="round"/>'
+      + '<path d="M96 24Q86 50 94 82M132 19Q123 48 131 84M170 21Q162 50 170 84M203 33Q196 56 202 80" fill="none" stroke="#9C8467" stroke-width="2" stroke-linecap="round" opacity=".6"/>'
+      + '<path d="M100 86Q132 93 170 88" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45"/>'
+      + '<ellipse cx="46" cy="76" rx="30" ry="29" fill="url(#kmB)" stroke="#7A6A58" stroke-width="2.2"/>'
+      + '<ellipse cx="108" cy="36" rx="46" ry="8.5" fill="#fff" opacity=".5" transform="rotate(-6 108 36)"/>'
+      + '<rect x="6" y="76" width="22" height="15" rx="7.5" fill="#E2C8AA" stroke="#7A6A58" stroke-width="2"/><ellipse cx="13" cy="83.5" rx="3.6" ry="3" fill="#6B4F3F"/>'
+      + '<circle cx="43" cy="66" r="6" fill="#2A2420"/><circle cx="45" cy="64" r="2.2" fill="#fff"/><circle cx="41.6" cy="68.4" r=".9" fill="#fff"/>'
+      + '<ellipse cx="30" cy="90" rx="7" ry="4.2" fill="#F2A7A0" opacity=".65"/>'
+      + '<path d="M36 94Q43 99 51 94" fill="none" stroke="#6B4F3F" stroke-width="1.8" stroke-linecap="round"/>';
+  } },
   // 乗用車（右向き・横から。color で車体の色）：道路・高速道路・交通・ガソリン・EV の図。部品の一番下が地面（y=34付近）
   car: { W: 72, H: 36, f: (a) => {
     const c = a.color || '#E5484D';
