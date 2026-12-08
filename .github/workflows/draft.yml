@@ -22,6 +22,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
   actions: write
   id-token: write
 
@@ -83,7 +84,15 @@ jobs:
             4. 完成した JSON を content/${{ steps.d.outputs.date }}.json に書き出してください（"date" は "${{ steps.d.outputs.date }}"）。ファイルの中身は JSON だけにします。
             5. 書き出したら node scripts/validate.mjs content/${{ steps.d.outputs.date }}.json を実行し、「OK」が出るまで直してください。
             6. node scripts/dup-check.mjs content/${{ steps.d.outputs.date }}.json を実行し、かぶりが出たら、そのニュースを別の話題に差し替えて（図・クイズ・sources も作り直す）、もう一度実行して「OK」にしてください。差し替えたら validate.mjs もやり直します。
-            ほかのファイルは変更しないでください。
+            7. 選ばなかった候補を5本、candidates/${{ steps.d.outputs.date }}.md に書き出してください。優太さんが「こっちのほうがよかった」と選び直せるように、次の形にします（1本ずつ）。
+               ### 1. 見出し案（30字以内）
+               - 分野：理科／社会（歴史・地理・公民）など
+               - 何があった：1〜2文（日付・数字は確かめたものだけ）
+               - 入試とのつながり：教科書の単元など1行
+               - 載せなかった理由：1行（例：直近の号とかぶる／予定だけ／ニュース性が小さい／3本の分野のバランス／ほかの記事のほうが入試に近い）
+               - 参考：報じた記事の URL を1つ
+               選んだ3本とも、ほかの4本とも話題が重ならないようにし、「分野がちがうもの」「明るい話題」「入試に近い硬いもの」など、ちがう方向の候補を混ぜてください。ファイルには、この日に選んだ3本の見出しも、先頭に「## 今日の3本」として書いてください。
+            ほかのファイルは変更しないでください（candidates/ のファイルは例外です）。
           claude_args: |
             --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash(node scripts/validate.mjs:*),Bash(node scripts/dup-check.mjs:*)"
             --max-turns 100
@@ -262,6 +271,7 @@ jobs:
           B="draft/$D"
           git checkout -b "$B"
           git add "content/$D.json"
+          [ -f "candidates/$D.md" ] && git add "candidates/$D.md"
           git commit -m "下書き: $D"
           git push -f origin "$B"
           echo "" >> ".review/$D.md"
@@ -269,6 +279,10 @@ jobs:
           T="【確認】$D のニュース"
           if [ -f ".review/$D.flag" ]; then T="⚠️要確認 $T"; fi
           gh pr create --base main --head "$B" --title "$T" --body-file ".review/$D.md"
+          # 選ばなかった候補を、GitHub の Issue にして、スマホの GitHub アプリで見られるようにする（失敗しても続ける）
+          if [ -f "candidates/$D.md" ]; then
+            gh issue create --title "候補 $D（載せなかったニュース5本）" --body-file "candidates/$D.md" || true
+          fi
           # 自動公開：事実確認が実行できた日は、そのまま公開する（確認自体が失敗した日だけ、人の確認を待つ）
           if [ "$AUTO_PUBLISH" = "true" ]; then
             if [ -f ".review/$D-fact.json" ]; then
