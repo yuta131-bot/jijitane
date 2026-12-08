@@ -22,7 +22,6 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  issues: write
   actions: write
   id-token: write
 
@@ -279,10 +278,6 @@ jobs:
           T="【確認】$D のニュース"
           if [ -f ".review/$D.flag" ]; then T="⚠️要確認 $T"; fi
           gh pr create --base main --head "$B" --title "$T" --body-file ".review/$D.md"
-          # 選ばなかった候補を、GitHub の Issue にして、スマホの GitHub アプリで見られるようにする（失敗しても続ける）
-          if [ -f "candidates/$D.md" ]; then
-            gh issue create --title "候補 $D（載せなかったニュース5本）" --body-file "candidates/$D.md" || true
-          fi
           # 自動公開：事実確認が実行できた日は、そのまま公開する（確認自体が失敗した日だけ、人の確認を待つ）
           if [ "$AUTO_PUBLISH" = "true" ]; then
             if [ -f ".review/$D-fact.json" ]; then
