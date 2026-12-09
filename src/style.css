@@ -369,3 +369,10 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino San
 .mtband a:not(.all){display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;text-align:left}
 .mtband a b{display:block;line-height:1.4}
 .mtband a small{display:block}
+
+.op-card{background:var(--card);border:2px solid var(--ink);border-radius:18px;overflow:hidden;margin:0 0 22px;box-shadow:4px 4px 0 var(--ink)}
+.op-card img{display:block;width:100%;height:auto}
+.op-card>div{padding:16px 20px}.op-card h2{margin:0 0 6px;font-size:20px}.op-card p{margin:0}
+.op-sec{margin:0 0 22px}.op-sec h3{margin-top:0}
+.flow{display:flex;gap:8px;align-items:stretch;margin:10px 0}.flow div{flex:1;background:var(--soft);border:2px solid var(--ink);border-radius:12px;padding:10px;font-size:14px;line-height:1.6}.flow b{display:block;font-size:15px}.flow i{align-self:center;font-style:normal;font-weight:900}
+@media(max-width:560px){.flow{flex-direction:column}.flow i{transform:rotate(90deg)}}

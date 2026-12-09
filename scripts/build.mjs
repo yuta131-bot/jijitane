@@ -152,13 +152,20 @@ if (study.length) {
 // 固定ページ（広告審査にも必要）
 const MAIL = cfg.contactEmail || '';
 const mailLink = MAIL ? `<a href="mailto:${esc(MAIL)}">${esc(MAIL)}</a>` : '（お問い合わせ先を記入）';
+fs.mkdirSync(path.join(OUT, 'img'), { recursive: true });
+fs.copyFileSync('assets/operator.jpg', path.join(OUT, 'img', 'operator.jpg'));
 const statics = [
+  ['operator', '運営者について', `<div class="op-card"><img src="/img/operator.jpg" width="1000" height="618" alt="夕日の海を見ている、運営者と子どもの後ろ姿" loading="lazy"><div><h2>運営者：3児の父</h2><p>小6・小2・4歳の3人の子の父親です。上の子の中学受験にむけて、このサイトをつくりました。写真は、子どもと夕日を見ている後ろ姿です。</p></div></div>`
+    + `<section class="op-sec"><h3>作ったきっかけ</h3><p>子どもが受験をすることになり、時事ニュースが必要になりました。こども新聞などを購読していますが、出る回数も中身の量も少なく、毎日のニュースにはおいつきません。そこで、<b>子どもでも読みやすく、わかりやすく、親子の会話のきっかけになるもの</b>を、自分で作ることにしました。</p></section>`
+    + `<section class="op-sec"><h3>つくってみてわかったこと</h3><p>時事ニュースを毎日つくっていくうちに、ニュースだけでは足りないことがどんどん出てきました。そのたびに、必要なものを足してきました。</p><ul><li>ニュースに出てくる言葉がむずかしい → <a href="/glossary.html">用語集</a>をつくりました。</li><li>年号や地名など、くり返し見て覚えたい → A4で印刷できる<a href="/sheets/">覚えるシート</a>をつくりました。</li><li>1週間ぶんをまとめて見直したい → <a href="/weekly/">週のふり返り</a>をつくりました。</li><li>ニュースを親子で話すきっかけがほしい → 記事の下に「わが家の会話から」をのせています。</li></ul></section>`
+    + `<section class="op-sec"><h3>記事のつくり方</h3><p>記事は、AI（Claude）を使ってつくっています。そのうえで、まちがいが出ないように、次の3段階で確かめています。</p><div class="flow"><div><b>1. AIが下書き</b>新聞社・テレビ局・公的機関などの報道をもとに書く</div><i>→</i><div><b>2. 別のAIが確認</b>数字・日付・人名を出典と照らして直す</div><i>→</i><div><b>3. 運営者が読む</b>公開後も読み、気になる点は直す</div></div><p>各記事の下に、参考にした出典をのせています。</p></section>`
+    + `<section class="op-sec"><h3>まちがいを見つけたら</h3><p>記事にまちがいがあったときは、本文を直し、記事の中に「訂正（日付）」として何をどう直したかを書きます。くわしくは<a href="/about.html">「このサイトについて・訂正の方針」</a>をごらんください。ご指摘は<a href="/contact.html">お問い合わせ</a>からお願いします。</p></section>`],
   ['about', 'このサイトについて', `<p>${esc(cfg.siteName)}は、中学受験をめざす小学生と保護者のための時事ニュースサイトです。毎日3本のニュースを、ふりがな・図解・クイズつきで紹介しています。</p>`
     + `<h3>記事のつくり方</h3><p>記事は、AI（Claude）が新聞社やテレビ局、公的機関などの報道をもとに下書きします。そのあと別のAIが、数字・日付・人名などを出典と照らし合わせて確認し、まちがいを直してから公開しています。公開後も運営者が記事を読み、気になる点があれば直しています。各記事の下に、参考にした出典をのせています。</p>`
     + `<h3>つくった理由</h3><p>運営しているのは、2027年の中学受験にむけて塾に通う小6の子の親です。子どもはニュースが好きなのに、入試に出る時事は、ふつうのニュースだと言葉がむずかしく、どこが大事かもわかりにくい。そこで、わが子がひとりで読めて、塾のテキストとつなげて覚えられるものがほしくて、このサイトをつくりました。</p>`
     + `<h3>このサイトの特長</h3><ul><li>毎日3本のニュースを、ふりがなと図解で説明します。</li><li>ニュースに出てきた大事な用語は、用語集で意味を確かめられます。</li><li>入試に出る内容を、A4で印刷できる「覚えるシート」にまとめています（社会・理科・算数・国語など）。</li><li>記事の下に、ニュースの理由や背景についての「運営者のひとこと」を、親の目線で書き足すことがあります。</li></ul>`
     + `<h3>訂正の方針</h3><p>記事にまちがいが見つかった場合は、すみやかに本文を直し、記事の中に「訂正（日付）」として何をどう直したかを示します。まちがいに気づいたら、お問い合わせから教えてください。</p>`
-    + `<h3>運営者</h3><p>運営：${esc(cfg.operator || 'じじたね編集部')}<br>お問い合わせ：${mailLink}</p>`],
+    + `<h3>運営者</h3><p>運営：${esc(cfg.operator || 'じじたね編集部')}（<a href="/operator.html">運営者について</a>）<br>お問い合わせ：${mailLink}</p>`],
   ['privacy', 'プライバシーポリシー', `<h3>アクセス解析について</h3><p>当サイトでは、サイトの改善のために Cloudflare Web Analytics を使って、ページの閲覧数などを集計しています。Cookie は使わず、個人を特定する情報は集めていません。</p><h3>スタンプ帳の利用状況について</h3><p>スタンプ帳の利用状況を知るため、クイズに答えてスタンプが増えたときに、スタンプの個数だけを匿名で送信し、1日あたりの人数として集計しています。名前・メールアドレス・端末を識別する情報は送信・保存していません。</p>`
     + `<h3>広告について</h3><p>当サイトでは、今後、第三者配信の広告サービス（Google アドセンス）を利用する予定です。利用を始めた場合、広告配信事業者は、ユーザーの興味に応じた広告を表示するために Cookie を使用することがあります。Cookie を使った広告の表示は、<a href="https://adssettings.google.com/" rel="noopener">Google の広告設定</a>で無効にできます。</p>`
     + `<h3>お問い合わせでいただいた情報について</h3><p>お問い合わせでいただいたお名前やメールアドレスは、お返事のためだけに使い、ほかの目的には使いません。</p>`
@@ -175,7 +182,7 @@ const rss = `<?xml version="1.0" encoding="UTF-8"?>
 ${desc.slice(0, 30).map((a) => `<item><title>${esc(jpDate(a.date).short + ' ' + a.news.map((n) => plain(n.short_title || n.title)).join('／'))}</title><link>${base}/news/${a.date}.html</link><guid>${base}/news/${a.date}.html</guid><pubDate>${new Date(a.date + 'T07:00:00+09:00').toUTCString()}</pubDate></item>`).join('\n')}
 </channel></rss>`;
 fs.writeFileSync(path.join(OUT, 'feed.xml'), rss);
-const urls = ['/', '/matome/', '/weekly/', ...(fukabori.length ? ['/fukabori/', ...fukabori.map((x) => `/fukabori/${x.id}.html`)] : []), ...(study.length ? ['/study/', ...study.map((x) => `/study/${x.id}.html`)] : []), ...(sheets.length ? ['/sheets/', ...sheets.map((s) => `/sheets/${s.id}.html`)] : []), ...(year ? [`/matome/${year.exam_year}.html`, `/matome/${year.exam_year}-ranking.html`] : []), ...months.map((m) => `/matome/${m}.html`), ...weeks.map((w) => `/weekly/${w}.html`), '/archive.html', '/glossary.html', '/units.html', '/subject/rika.html', '/subject/shakai.html', ...all.flatMap((a) => [`/news/${a.date}.html`, ...a.news.map((_, j) => `/news/${a.date}-${j + 1}.html`)])];
+const urls = ['/', '/matome/', '/weekly/', ...(fukabori.length ? ['/fukabori/', ...fukabori.map((x) => `/fukabori/${x.id}.html`)] : []), ...(study.length ? ['/study/', ...study.map((x) => `/study/${x.id}.html`)] : []), ...(sheets.length ? ['/sheets/', ...sheets.map((s) => `/sheets/${s.id}.html`)] : []), ...(year ? [`/matome/${year.exam_year}.html`, `/matome/${year.exam_year}-ranking.html`] : []), ...months.map((m) => `/matome/${m}.html`), ...weeks.map((w) => `/weekly/${w}.html`), '/archive.html', '/operator.html', '/glossary.html', '/units.html', '/subject/rika.html', '/subject/shakai.html', ...all.flatMap((a) => [`/news/${a.date}.html`, ...a.news.map((_, j) => `/news/${a.date}-${j + 1}.html`)])];
 // 更新日（lastmod）：記事ページはその号の日付、一覧・まとめ・固定ページは最新号の日付
 const newest = desc[0]?.date;
 const lastmodOf = (u) => { const m = u.match(/^\/news\/(\d{4}-\d{2}-\d{2})/); return m ? m[1] : newest; };

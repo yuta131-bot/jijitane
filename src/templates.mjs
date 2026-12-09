@@ -123,9 +123,9 @@ ${sidebar(cfg, recent)}
 </div>
 <footer class="gf"><div class="gf-in">
   <div><b>${esc(cfg.siteName)}</b><br>${esc(cfg.tagline)}</div>
-  <nav><a href="${base}/matome/">時事まとめ</a><a href="${base}/weekly/">週のふり返り</a><a href="${base}/fukabori/">深掘り</a><a href="${base}/sheets/">覚えるシート</a><a href="${base}/glossary.html">用語集</a><a href="${base}/units.html">単元別</a><a href="${base}/about.html">このサイトについて・訂正の方針</a><a href="${base}/privacy.html">プライバシーポリシー</a><a href="${base}/contact.html">お問い合わせ</a></nav>
+  <nav><a href="${base}/matome/">時事まとめ</a><a href="${base}/weekly/">週のふり返り</a><a href="${base}/fukabori/">深掘り</a><a href="${base}/sheets/">覚えるシート</a><a href="${base}/glossary.html">用語集</a><a href="${base}/units.html">単元別</a><a href="${base}/about.html">このサイトについて・訂正の方針</a><a href="${base}/operator.html">運営者について</a><a href="${base}/privacy.html">プライバシーポリシー</a><a href="${base}/contact.html">お問い合わせ</a></nav>
   <p>読み上げ音声：VOICEVOX:冥鳴ひまり</p>
-  <p>記事のつくり方と、まちがいが見つかったときの訂正の方針は、<a href="${base}/about.html">「このサイトについて・訂正の方針」</a>に書いています。</p>
+  <p>記事のつくり方と、まちがいが見つかったときの訂正の方針は、<a href="${base}/about.html">「このサイトについて・訂正の方針」</a>に書いています。<a href="${base}/operator.html">運営者について</a>もごらんください。</p>
 </div></footer>
 <script>${CLIENT_JS}</script>
 </body>
