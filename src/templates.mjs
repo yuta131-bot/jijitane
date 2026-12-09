@@ -88,6 +88,7 @@ export function layout({ cfg, title, desc, path, ogImage, main, css, recent = []
 ${cfg.stampEndpoint ? `<meta name="jt-stamp" content="${esc(cfg.stampEndpoint)}">` : ''}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+${cfg.gscVerification ? `<meta name="google-site-verification" content="${esc(cfg.gscVerification)}">` : ''}
 <link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="${esc(cfg.siteName)}">
