@@ -365,7 +365,7 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino San
 @media (max-width:480px){.fun{align-items:flex-start}.fun-ic{flex-basis:56px}.fun-ic svg{width:56px;height:56px}}
 
 /* メニューが7つになったので、せまい画面では少し小さくする */
-@media (min-width:761px) and (max-width:1320px){.gnav{gap:6px;flex-wrap:wrap;justify-content:flex-end}.gnav a{padding:6px 11px;font-size:14px;box-shadow:0 2px 0 #1D2B44}.gnav a::before{width:8px;height:8px}.gh .mascot{width:64px;height:64px}}
+@media (min-width:761px){.gh-in{max-width:1320px}.brand{flex:0 0 auto;max-width:360px}.gnav{flex:1 1 0;min-width:0;gap:6px;flex-wrap:wrap;justify-content:flex-end}.gnav a{padding:6px 11px;font-size:14px;box-shadow:0 2px 0 #1D2B44;white-space:nowrap}.gnav a::before{width:8px;height:8px}.gh .mascot{width:64px;height:64px;flex:none}}
 .mtband a:not(.all){display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;text-align:left}
 .mtband a b{display:block;line-height:1.4}
 .mtband a small{display:block}
