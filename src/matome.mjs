@@ -63,11 +63,18 @@ function newsItem(base, x, withPoint = true) {
 // ---------- ハブ ----------
 export function hubPage({ cfg, css, months, weeks, year, recent }) {
   const base = baseOf(cfg);
-  const main = `<section class="hero hero-list"><div class="hero-tx"><h1>中学受験の時事まとめ</h1><p class="lead">入試の時事問題対策に。年間のまとめ、出題予想ランキング、月ごと・週ごとのふり返りをまとめています。</p></div></section>
+  const main = `<section class="hero hero-list"><div class="hero-tx"><h1>中学受験の時事まとめ</h1><p class="lead">入試の時事問題対策に。年間のまとめ、出題予想ランキング、月ごとのまとめです。${weeks.length ? `1週間ごとの印刷用プリントは<a href="${base}/weekly/">「週のふり返り」</a>にあります。` : ''}</p></div></section>
 ${year ? `<div class="mt-cards"><a class="mt-card" href="${base}/matome/${year.exam_year}.html"><b>${year.exam_year}年入試 時事問題まとめ</b><span>今年の重要ニュースを分野別に整理</span></a><a class="mt-card" href="${base}/matome/${year.exam_year}-ranking.html"><b>出題予想ランキング TOP20</b><span>入試に出そうな順に並べました</span></a></div>` : ''}
-${weeks.length ? `<h3 class="month">週ごとのふり返り（1枚プリントつき）</h3><ul class="list mt-list">${weeks.map((w) => `<li><a href="${base}/weekly/${w.mon}.html"><span class="d">${w.mon.slice(0, 4)}年</span><span class="mt">${weekLabel(w.mon)}のふり返り</span><span class="mp">${w.count}本のニュース・PDFあり</span></a></li>`).join('')}</ul>` : ''}
 <h3 class="month">月ごとのまとめ</h3><ul class="list mt-list">${months.map((m) => `<li><a href="${base}/matome/${m.ym}.html"><span class="mt">${ymLabel(m.ym)}の時事ニュースまとめ</span><span class="mp">${m.count}本</span></a></li>`).join('')}</ul>`;
-  return layout({ cfg, css, main, recent, title: `中学受験の時事まとめ（年間・月ごと・週ごと）｜${cfg.siteName}`, desc: '中学受験の時事問題対策に。年間まとめ、出題予想ランキング、月ごと・週ごとのふり返りと印刷できる1枚プリント。', path: '/matome/' });
+  return layout({ cfg, css, main, recent, title: `中学受験の時事まとめ（入試の年間まとめ・出題予想ランキング）｜${cfg.siteName}`, desc: '中学受験の時事問題対策に。入試に出そうなニュースの年間まとめ、出題予想ランキングTOP20、月ごとのまとめを無料で。', path: '/matome/' });
+}
+
+// ---------- 週のふり返り（一覧） ----------
+export function weeklyHubPage({ cfg, css, weeks, recent }) {
+  const base = baseOf(cfg);
+  const main = `<section class="hero hero-list"><div class="hero-tx"><h1>週のふり返り（1枚プリント）</h1><p class="lead">1週間に紹介したニュースを、入試に出るかも度つきで1枚にまとめました。印刷して、週末の見直しにどうぞ。年間・月ごとのまとめは<a href="${base}/matome/">「時事まとめ」</a>にあります。</p></div></section>
+<ul class="list mt-list">${weeks.map((w) => `<li><a href="${base}/weekly/${w.mon}.html"><span class="d">${w.mon.slice(0, 4)}年</span><span class="mt">${weekLabel(w.mon)}のふり返り</span><span class="mp">${w.count}本のニュース・PDFあり</span></a></li>`).join('')}</ul>`;
+  return layout({ cfg, css, main, recent, title: `中学受験の時事ニュース 週のふり返り（印刷できる1枚プリント）｜${cfg.siteName}`, desc: '1週間の時事ニュースを、入試に出るかも度つきで1枚に。A4で印刷できる無料のプリントです。', path: '/weekly/' });
 }
 
 // ---------- 月ごと ----------
@@ -231,7 +238,7 @@ export function rankPrintHtml(cfg, year) {
 export function weeklyPage({ cfg, css, w, prev, next, recent }) {
   const base = baseOf(cfg);
   const label = weekLabel(w.mon);
-  const main = `<nav class="crumb"><a href="${base}/">トップ</a><span>›</span><a href="${base}/matome/">時事まとめ</a><span>›</span><span>${label}</span></nav>
+  const main = `<nav class="crumb"><a href="${base}/">トップ</a><span>›</span><a href="${base}/weekly/">週のふり返り</a><span>›</span><span>${label}</span></nav>
 <section class="hero hero-list"><div class="hero-tx"><h1>${label}の時事ふり返り</h1><p class="lead">この週に紹介したニュース${w.items.length}本の一覧と、入試に出るかも度の高いニュース、確認テストを1枚にまとめました。印刷して、週末の見直しにどうぞ。</p>
 <div class="wk-dl"><a class="btn wk-btn" href="${base}/weekly/${w.mon}.pdf" download>1枚プリント（PDF）をダウンロード</a><span>A4・1枚／家庭・塾・学校での印刷・配布は自由です</span></div></div></section>
 <div class="wk-sheet">${sheetHtml(cfg, w)}</div>

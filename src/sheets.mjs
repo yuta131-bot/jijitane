@@ -295,7 +295,7 @@ export function sheetsIndexPage({ cfg, css, sheets, recent }) {
 <div class="mt-cards sx-grid">${sheets.map((s) => sheetCard(base, s)).join('')}</div>
 <script>(function(){var b=document.querySelectorAll('.sx-chips button'),c=document.querySelectorAll('.sx-grid .sx-card');b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.classList.toggle('on',y===x)});var f=x.getAttribute('data-f');c.forEach(function(k){k.hidden=!!f&&(' '+k.getAttribute('data-cat')+' ').indexOf(' '+f+' ')<0})})})})();</script>
 <p class="mt-note">※内容は、公的な資料や教科書の一般的な内容にもとづいて作っています。まちがいを見つけたら、お問い合わせから教えてください。</p>`;
-  return layout({ cfg, css: css + SX_CSS + SITE_CSS, main, recent, title: `覚えるシート（時事・算数・社会・国語）｜印刷できるA4のまとめ｜${cfg.siteName}`, desc: '中学受験の基本を1枚にまとめた「覚えるシート」。憲法・三権・選挙、国連、環境、算数の単位と公式、日本の歴史年表、都道府県、漢字の部首。ページで見られて、A4に印刷もできます。', path: '/sheets/', ogImage: '/og/site.png' });
+  return layout({ cfg, css: css + SX_CSS + SITE_CSS, main, recent, title: `中学受験 覚えるシート一覧（算数・理科・社会・国語）A4で印刷できる無料プリント｜${cfg.siteName}`, desc: '中学受験の基本を1枚にまとめた「覚えるシート」。憲法・三権・選挙、国連、環境、算数の単位と公式、日本の歴史年表、都道府県、漢字の部首。ページで見られて、A4に印刷もできます。', path: '/sheets/', ogImage: '/og/site.png' });
 }
 
 export function sheetPage({ cfg, css, s, sheets, recent }) {

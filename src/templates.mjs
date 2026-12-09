@@ -111,7 +111,7 @@ ${cfg.analytics?.cloudflare ? `<script defer src="https://static.cloudflareinsig
 <header class="gh"><div class="gh-in">
   <a class="brand" href="${base}/">${LOGO}<span><b>${cfg.brandPrefix ? `<i class="bp">${esc(cfg.brandPrefix)}</i>${esc(cfg.brandMain)}` : esc(cfg.siteName)}</b><small>${esc(cfg.taglineShort || cfg.tagline)}</small></span></a>
   ${MASCOT}
-  <nav class="gnav"><a href="${base}/subject/rika.html">理科</a><a href="${base}/subject/shakai.html">社会</a><a href="${base}/matome/">時事まとめ</a><a href="${base}/fukabori/">深掘り</a><a href="${base}/sheets/">覚えるシート</a><a href="${base}/archive.html">バックナンバー</a></nav>
+  <nav class="gnav"><a href="${base}/subject/rika.html">理科</a><a href="${base}/subject/shakai.html">社会</a><a href="${base}/matome/">時事まとめ</a><a href="${base}/weekly/">週のふり返り</a><a href="${base}/fukabori/">深掘り</a><a href="${base}/sheets/">覚えるシート</a><a href="${base}/archive.html">バックナンバー</a></nav>
 </div></header>
 <div class="page">
 <main>
@@ -122,7 +122,7 @@ ${sidebar(cfg, recent)}
 </div>
 <footer class="gf"><div class="gf-in">
   <div><b>${esc(cfg.siteName)}</b><br>${esc(cfg.tagline)}</div>
-  <nav><a href="${base}/matome/">時事まとめ</a><a href="${base}/fukabori/">深掘り</a><a href="${base}/sheets/">覚えるシート</a><a href="${base}/glossary.html">用語集</a><a href="${base}/units.html">単元別</a><a href="${base}/about.html">このサイトについて・訂正の方針</a><a href="${base}/privacy.html">プライバシーポリシー</a><a href="${base}/contact.html">お問い合わせ</a></nav>
+  <nav><a href="${base}/matome/">時事まとめ</a><a href="${base}/weekly/">週のふり返り</a><a href="${base}/fukabori/">深掘り</a><a href="${base}/sheets/">覚えるシート</a><a href="${base}/glossary.html">用語集</a><a href="${base}/units.html">単元別</a><a href="${base}/about.html">このサイトについて・訂正の方針</a><a href="${base}/privacy.html">プライバシーポリシー</a><a href="${base}/contact.html">お問い合わせ</a></nav>
   <p>読み上げ音声：VOICEVOX:冥鳴ひまり</p>
   <p>記事のつくり方と、まちがいが見つかったときの訂正の方針は、<a href="${base}/about.html">「このサイトについて・訂正の方針」</a>に書いています。</p>
 </div></footer>
@@ -146,6 +146,11 @@ function sheetBand(base) {
   return `<aside class="relsheet band"><span class="rs-l">入試に出る「覚えるシート」（全${ids.length}種類・A4印刷OK）</span>${pick.map((id) => `<a href="${base}/sheets/${id}.html">${art(SHEET_META[id][1], 'rs-ic')}<b>${esc(SHEET_META[id][0])}</b><small>見る・A4印刷OK</small></a>`).join('')}<a class="all" href="${base}/sheets/"><b>ぜんぶのシートを見る（${ids.length}種類の一覧へ）</b></a></aside>`;
 }
 
+function matomeBand(base, cfg) {
+  const ls = (cfg.matomeLinks || []).filter(([u]) => !/^\/matome\/$/.test(u)).slice(0, 3);
+  if (!ls.length) return '';
+  return `<aside class="relsheet band mtband"><span class="rs-l">入試の時事対策（無料・印刷OK）</span>${ls.map(([u, t]) => `<a href="${base}${u}"><b>${esc(t)}</b><small>見る</small></a>`).join('')}<a class="all" href="${base}/matome/"><b>時事まとめの一覧へ</b></a></aside>`;
+}
 function fukaboriBand(base) {
   const f = getFukabori()[0];
   if (!f) return '';
@@ -200,6 +205,7 @@ ${toc}
 ${top ? stampBook() : ''}
 ${top ? fukaboriBand(base) : ''}
 ${top ? sheetBand(base) : ''}
+${top ? matomeBand(base, cfg) : ''}
 ${articles}
 ${a.fun && a.fun.text ? `<section class="fun" id="fun"><div class="fun-ic">${safeSvg(`<svg viewBox="0 0 128 128"><icon name="${esc(a.fun.icon || 'star')}" x="0" y="0" width="128"/></svg>`, 'fun')}</div><div class="fun-tx"><p class="fun-k">きょうのびっくり</p><h3>${inline(a.fun.title || '')}</h3><p>${inline(a.fun.text)}</p>${a.fun.source?.url ? `<small>出典：<a href="${esc(a.fun.source.url)}" target="_blank" rel="noopener">${esc(a.fun.source.title || '報道')}</a></small>` : ''}</div></section>` : ''}
 ${a.parent_note ? `<section class="pnote"><h3>わが家の会話から</h3>${a.news[a.parent_note_on] ? `<p class="pnote-on">${a.parent_note_on + 1}本目「<a href="#news${a.parent_note_on + 1}">${esc(plain(a.news[a.parent_note_on].short_title || a.news[a.parent_note_on].title))}</a>」を読んで</p>` : ''}<p>${esc(a.parent_note)}</p><small>運営者（小6の子の親）と子どもとの会話で話したことです</small></section>` : ''}

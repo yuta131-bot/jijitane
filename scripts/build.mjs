@@ -11,7 +11,7 @@ import { loadSheets, sheetsIndexPage, sheetPage, sheetPrintHtml } from '../src/s
 import { loadStudy, studyPage, studyIndexPage } from '../src/study.mjs';
 import { loadFukabori, validateFukabori, fukaboriPage, fukaboriIndexPage } from '../src/fukabori.mjs';
 import { setFukabori } from '../src/fkreg.mjs';
-import { flatNews, examYearOf, mondayOf, addDays, hubPage, monthPage, yearPage, rankingPage, weekData, weeklyPage, printHtml, rankPrintHtml } from '../src/matome.mjs';
+import { flatNews, examYearOf, mondayOf, addDays, hubPage, monthPage, yearPage, rankingPage, weekData, weeklyPage, printHtml, rankPrintHtml, weeklyHubPage } from '../src/matome.mjs';
 
 const cfg = JSON.parse(fs.readFileSync('site.config.json', 'utf8'));
 if (process.env.SITE_URL) cfg.siteUrl = process.env.SITE_URL;
@@ -55,6 +55,7 @@ cfg.matomeLinks = [
   ...(weeks.length ? [[`/weekly/${weeks[weeks.length - 1]}.html`, '今週のふり返り（1枚プリント）']] : []),
   ...(months.length ? [[`/matome/${months[months.length - 1]}.html`, `${Number(months[months.length - 1].slice(5))}月の時事ニュースまとめ`]] : []),
   ['/matome/', '時事まとめ一覧'],
+  ['/weekly/', '週のふり返り（印刷プリント）'],
   ...(sheets.length ? [['/sheets/', '覚えるシート（印刷OK）']] : []),
 ];
 
@@ -101,6 +102,7 @@ if (year) {
   fs.mkdirSync(path.join(OUT, 'gift'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'gift', `top20-${year.exam_year}-print.html`), rankPrintHtml(cfg, year));
 }
+fs.writeFileSync(path.join(OUT, 'weekly', 'index.html'), weeklyHubPage({ cfg, css, weeks: [...weekInfo].reverse().map((w) => ({ mon: w.mon, count: w.items.length })), recent: desc }));
 fs.writeFileSync(path.join(OUT, 'matome', 'index.html'), hubPage({ cfg, css, months: [...monthInfo].reverse().map((m) => ({ ym: m.ym, count: m.items.length })), weeks: [...weekInfo].reverse().map((w) => ({ mon: w.mon, count: w.items.length })), year, recent: desc }));
 
 // 覚えるシート：サイトのページと、LINEなどで配る印刷用（PDFは公開の流れで作る）
@@ -173,7 +175,7 @@ const rss = `<?xml version="1.0" encoding="UTF-8"?>
 ${desc.slice(0, 30).map((a) => `<item><title>${esc(jpDate(a.date).short + ' ' + a.news.map((n) => plain(n.short_title || n.title)).join('／'))}</title><link>${base}/news/${a.date}.html</link><guid>${base}/news/${a.date}.html</guid><pubDate>${new Date(a.date + 'T07:00:00+09:00').toUTCString()}</pubDate></item>`).join('\n')}
 </channel></rss>`;
 fs.writeFileSync(path.join(OUT, 'feed.xml'), rss);
-const urls = ['/', '/matome/', ...(fukabori.length ? ['/fukabori/', ...fukabori.map((x) => `/fukabori/${x.id}.html`)] : []), ...(study.length ? ['/study/', ...study.map((x) => `/study/${x.id}.html`)] : []), ...(sheets.length ? ['/sheets/', ...sheets.map((s) => `/sheets/${s.id}.html`)] : []), ...(year ? [`/matome/${year.exam_year}.html`, `/matome/${year.exam_year}-ranking.html`] : []), ...months.map((m) => `/matome/${m}.html`), ...weeks.map((w) => `/weekly/${w}.html`), '/archive.html', '/glossary.html', '/units.html', '/subject/rika.html', '/subject/shakai.html', ...all.flatMap((a) => [`/news/${a.date}.html`, ...a.news.map((_, j) => `/news/${a.date}-${j + 1}.html`)])];
+const urls = ['/', '/matome/', '/weekly/', ...(fukabori.length ? ['/fukabori/', ...fukabori.map((x) => `/fukabori/${x.id}.html`)] : []), ...(study.length ? ['/study/', ...study.map((x) => `/study/${x.id}.html`)] : []), ...(sheets.length ? ['/sheets/', ...sheets.map((s) => `/sheets/${s.id}.html`)] : []), ...(year ? [`/matome/${year.exam_year}.html`, `/matome/${year.exam_year}-ranking.html`] : []), ...months.map((m) => `/matome/${m}.html`), ...weeks.map((w) => `/weekly/${w}.html`), '/archive.html', '/glossary.html', '/units.html', '/subject/rika.html', '/subject/shakai.html', ...all.flatMap((a) => [`/news/${a.date}.html`, ...a.news.map((_, j) => `/news/${a.date}-${j + 1}.html`)])];
 // 更新日（lastmod）：記事ページはその号の日付、一覧・まとめ・固定ページは最新号の日付
 const newest = desc[0]?.date;
 const lastmodOf = (u) => { const m = u.match(/^\/news\/(\d{4}-\d{2}-\d{2})/); return m ? m[1] : newest; };
