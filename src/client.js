@@ -349,22 +349,46 @@
     try { if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return; } catch (e) { return; }
     var n = Number(ls.get('jt-pv') || 0) + 1; ls.set('jt-pv', String(n));
     var last = Number(ls.get('jt-add') || 0);
+  function addGuide(box, done, en) {
+      var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), iphone = /iPhone|iPod/.test(ua);
+      var inapp = ios ? (!/Safari\//.test(ua) || /FBAN|FBAV|Instagram|Line\//.test(ua)) : /; wv\)|FBAN|FBAV|Instagram|Line\//.test(ua);
+      var S = 'width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+      var ic = {
+        share: '<svg ' + S + '><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>',
+        plus: '<svg ' + S + '><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>',
+        check: '<svg ' + S + '><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>',
+        dots: '<svg ' + S + '><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg>'
+      };
+      var T = en ? {
+        app: ["Open this in your regular browser first", [["dots", "You are in an app's built-in browser, which can't add sites. Open the menu (top or bottom right) and choose \"Open in Safari\" (or \"Open in browser\" on Android)."], ["check", "Once it opens, come back to this site and follow the steps shown."]]],
+        ios: ["Add to Home Screen (iPhone)", [["share", "Tap the Share button at the bottom of the screen."], ["plus", "Scroll the menu down and tap \"Add to Home Screen\"."], ["check", "Tap \"Add\" at the top right. The icon appears on your home screen."]]],
+        and: ["Add to Home screen (Android)", [["dots", "Tap the three-dot menu at the top right of your browser."], ["plus", "Tap \"Add to Home screen\" or \"Install app\"."], ["check", "Tap \"Add\" (or \"Install\"). The icon appears on your home screen."]]], ok: "Got it", arrow: "Share button is here"
+      } : {
+        app: ["まず、ふだんのブラウザで開きます", [["dots", "いまは、アプリの中の簡易ブラウザで見ています。ここでは追加できません。右上（または右下）のメニューから「Safariで開く」（Androidは「ブラウザで開く」）を選びます。"], ["check", "開いたら、もう一度このサイトで案内を出して、手順どおりに追加します。"]]],
+        ios: ["ホーム画面に追加（iPhone）", [["share", "画面の下にある「共有」ボタンを押します。"], ["plus", "出てきたメニューを下へスクロールして、「ホーム画面に追加」を押します。"], ["check", "右上の「追加」を押すと、ホーム画面にアイコンができます。"]]],
+        and: ["ホーム画面に追加（Android）", [["dots", "ブラウザの右上にある「⋮」を押します。"], ["plus", "「ホーム画面に追加」または「アプリをインストール」を押します。"], ["check", "「追加」（または「インストール」）を押すと、ホーム画面にアイコンができます。"]]], ok: "わかった", arrow: "ここに「共有」ボタン"
+      };
+      var g = inapp ? T.app : (ios ? T.ios : T.and), li = "";
+      g[1].forEach(function (s, i) { li += '<li><em>' + (i + 1) + '</em><i>' + ic[s[0]] + '</i><span>' + s[1] + '</span></li>'; });
+      box.classList.add("big");
+      box.innerHTML = '<div class="ad-g"><b>' + g[0] + '</b><ol>' + li + '</ol><div><button type="button" class="n">' + T.ok + '</button></div></div>';
+      box.querySelector(".n").onclick = done;
+      if (ios && iphone && !inapp) { var ar = document.createElement("div"); ar.className = "ad-arrow"; ar.innerHTML = '<span>' + T.arrow + '</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M6 13l6 6 6-6"/></svg>'; document.body.appendChild(ar); }
+    }
+    function show() {
+      if (document.querySelector('.jt-add')) return;
+      var box = document.createElement('div'); box.className = 'jt-add';
+      box.innerHTML = '<p>毎日1タップで、きょうのニュースが読めます。ホーム画面に追加しませんか？</p><div><button type="button" class="y">追加する</button><button type="button" class="n">あとで</button></div>';
+      var done = function () { ls.set('jt-add', String(Date.now())); box.classList.add('out'); var ar = document.querySelector('.ad-arrow'); if (ar) ar.remove(); setTimeout(function () { box.remove(); }, 400); };
+      box.querySelector('.n').onclick = done;
+      box.querySelector('.y').onclick = function () {
+        if (deferred) { deferred.prompt(); deferred.userChoice.then(done, done); return; }
+        addGuide(box, done, false);
+      };
+      document.body.appendChild(box);
+    }
+    if (/[?&]addhint=1/.test(location.search)) window.addEventListener('load', function () { setTimeout(show, 1500); });   // 見本表示用：?addhint=1
     if (n < 3 || Date.now() - last < 30 * 864e5) return;
-    window.addEventListener('load', function () {
-      setTimeout(function () {
-        if (document.querySelector('.jt-add')) return;
-        var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        var box = document.createElement('div'); box.className = 'jt-add';
-        box.innerHTML = '<p>毎日1タップで、きょうのニュースが読めます。ホーム画面に追加しませんか？</p><div><button type="button" class="y">追加する</button><button type="button" class="n">あとで</button></div>';
-        var done = function () { ls.set('jt-add', String(Date.now())); box.classList.add('out'); setTimeout(function () { box.remove(); }, 400); };
-        box.querySelector('.n').onclick = done;
-        box.querySelector('.y').onclick = function () {
-          if (deferred) { deferred.prompt(); deferred.userChoice.then(done, done); return; }
-          box.querySelector('p').textContent = ios ? '画面下の共有ボタン（四角に上矢印）を押して、「ホーム画面に追加」を選んでください。' : 'ブラウザのメニュー（右上の点3つ）から「ホーム画面に追加」を選んでください。';
-          box.querySelector('div').innerHTML = '<button type="button" class="n">OK</button>'; box.querySelector('.n').onclick = done;
-        };
-        document.body.appendChild(box);
-      }, 6000);
-    });
+    window.addEventListener('load', function () { setTimeout(show, 6000); });
   })();
 })();
