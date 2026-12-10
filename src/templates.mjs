@@ -126,7 +126,7 @@ ${sidebar(cfg, recent)}
 </div>
 <footer class="gf"><div class="gf-in">
   <div><b>${esc(cfg.siteName)}</b><br>${esc(cfg.tagline)}</div>
-  <nav><a href="${base}/matome/">時事まとめ</a><a href="${base}/weekly/">週のふり返り</a><a href="${base}/fukabori/">深掘り</a><a href="${base}/sheets/">覚えるシート</a><a href="${base}/glossary.html">用語集</a><a href="${base}/units.html">単元別</a><a href="${base}/about.html">このサイトについて・訂正の方針</a><a href="${base}/operator.html">運営者について</a><a href="${base}/privacy.html">プライバシーポリシー</a><a href="${base}/contact.html">お問い合わせ</a></nav>
+  <nav><a href="${base}/matome/">時事まとめ</a><a href="${base}/weekly/">週のふり返り</a><a href="${base}/fukabori/">深掘り</a><a href="${base}/sheets/">覚えるシート</a><a href="${base}/bikkuri/">きょうのびっくり</a><a href="${base}/glossary.html">用語集</a><a href="${base}/units.html">単元別</a><a href="${base}/about.html">このサイトについて・訂正の方針</a><a href="${base}/operator.html">運営者について</a><a href="${base}/privacy.html">プライバシーポリシー</a><a href="${base}/contact.html">お問い合わせ</a></nav>
   <p>読み上げ音声：VOICEVOX:冥鳴ひまり</p>
   <p>記事のつくり方と、まちがいが見つかったときの訂正の方針は、<a href="${base}/about.html">「このサイトについて・訂正の方針」</a>に書いています。<a href="${base}/operator.html">運営者について</a>もごらんください。</p>
 </div></footer>
@@ -212,7 +212,7 @@ ${top ? stampBook() : ''}
 ${top ? fukaboriBand(base) : ''}
 ${top ? sheetBand(base) : ''}
 ${top ? matomeBand(base, cfg) : ''}
-${a.fun && a.fun.text ? `<section class="fun" id="fun"><div class="fun-ic">${safeSvg(`<svg viewBox="0 0 128 128"><icon name="${esc(a.fun.icon || 'star')}" x="0" y="0" width="128"/></svg>`, 'fun')}</div><div class="fun-tx"><p class="fun-k">きょうのびっくり</p><h3>${inline(a.fun.title || '')}</h3><p>${inline(a.fun.text)}</p>${a.fun.source?.url ? `<small>出典：<a href="${esc(a.fun.source.url)}" target="_blank" rel="noopener">${esc(a.fun.source.title || '報道')}</a></small>` : ''}</div></section>` : ''}
+${a.fun && a.fun.text ? `<section class="fun" id="fun"><div class="fun-ic">${safeSvg(`<svg viewBox="0 0 128 128"><icon name="${esc(a.fun.icon || 'star')}" x="0" y="0" width="128"/></svg>`, 'fun')}</div><div class="fun-tx"><p class="fun-k">きょうのびっくり</p><h3>${inline(a.fun.title || '')}</h3><p>${inline(a.fun.text)}</p>${Array.isArray(a.fun.body) && a.fun.body.length ? `<p class="fun-more"><a href="${base}/bikkuri/${a.date}.html">つづきを読む →</a></p>` : ''}${a.fun.source?.url ? `<small>出典：<a href="${esc(a.fun.source.url)}" target="_blank" rel="noopener">${esc(a.fun.source.title || '報道')}</a></small>` : ''}</div></section>` : ''}
 ${a.parent_note ? `<section class="pnote"><h3>わが家の会話から</h3>${a.news[a.parent_note_on] ? `<p class="pnote-on">${a.parent_note_on + 1}本目「<a href="#news${a.parent_note_on + 1}">${esc(plain(a.news[a.parent_note_on].short_title || a.news[a.parent_note_on].title))}</a>」を読んで</p>` : ''}<p>${esc(a.parent_note)}</p><small>運営者（小6の子の親）と子どもとの会話で話したことです</small></section>` : ''}
 ${(a.briefs || []).length ? `<section class="briefs"><h3>ひとことニュース</h3><ul>${a.briefs.map((b) => `<li>${inline(b)}</li>`).join('')}</ul></section>` : ''}
 ${a.extra ? `<div class="tonight">${inline(a.extra)}</div>` : ''}

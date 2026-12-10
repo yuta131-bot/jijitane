@@ -47,6 +47,18 @@ export function validate(a) {
       if (!/^https?:\/\//.test(f.source?.url || '') || !String(f.source?.title || '').trim()) e.push('fun.source は {title, url} で、実際に読んだ記事のURLを入れてください');
       const len = String(f.text || '').replace(/\{([^|}]*)\|[^}]*\}/g, '$1').length;
       if (len < 40 || len > 200) e.push(`fun.text は漢字かな合わせて40〜200字（いま${len}字）`);
+      if (f.body === undefined && String(a.date || '') >= '2026-12-11') e.push('fun.body（ミニ記事の本文・300〜500字）、fun.why、fun.unit が必要です');
+      if (f.body !== undefined) {
+        const rb = (t) => String(t || '').replace(/\{([^|}]*)\|[^}]*\}/g, '$1');
+        if (!Array.isArray(f.body) || f.body.length < 2 || f.body.length > 5 || f.body.some((p) => typeof p !== 'string' || !p.trim())) e.push('fun.body は2〜5つの段落（文字列の配列）');
+        else {
+          const bl = f.body.map(rb).join('').length;
+          if (bl < 300 || bl > 500) e.push(`fun.body は全部で漢字かな合わせて300〜500字（いま${bl}字）`);
+        }
+        const wl = rb(f.why).length;
+        if (typeof f.why !== 'string' || wl < 20 || wl > 100) e.push(`fun.why（なんでだろう？の答え）は20〜100字（いま${wl}字）`);
+        if (typeof f.unit !== 'string' || !f.unit.trim()) e.push('fun.unit（勉強とのつながり。理科や社会の単元名を1行）がありません');
+      }
     }
   }
   return e;
