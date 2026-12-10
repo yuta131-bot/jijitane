@@ -33,11 +33,20 @@ const head = `📰${dt.short}の${cfg.siteName}`;
 const lines = a.news.map((n, i) => `${'①②③'[i]}${cut(plain(n.short_title || n.title), 40)}`);
 const tags = cfg.hashtags.map((t) => `#${t}`).join(' ');
 let quiz = `Q. ${plain(a.news[0].quiz.q)}`;
-const build = (q) => `${head}\n\n${lines.join('\n')}\n\n${q}\n答えは図解つきでサイトに👇\n\n${tags}`;
+const funOf = (n) => (a.fun && a.fun.title ? `\n✨きょうのびっくり：${cut(plain(a.fun.title), n)}\n` : '');
+const build = (q, n = 24, ans = true) => `${head}\n\n${lines.join('\n')}\n${funOf(n)}\n${q}\n${ans ? '答えは図解つきでサイトに👇\n' : ''}\n${tags}`;
+// 280字（全角は2）に収める。びっくりの見出しを先に縮め、それでもだめならクイズを縮める（ハッシュタグは必ず残す）
 let text = build(quiz);
-if (weight(text) > 280) text = build(cut(quiz, Math.max(20, 280 - weight(build('')))));
-if (weight(text) > 280) text = cut(text, 279);
-const reply = `きょうの記事はこちら（ふりがな・図解・クイズつき）\n${pageUrl}`;
+// 順番：①そのまま ②「答えは…」の行をはぶく ③びっくりの見出しを縮める ④クイズを縮める
+for (const [n, ans] of [[24, true], [24, false], [18, false], [14, false]]) {
+  text = build(quiz, n, ans);
+  if (weight(text) <= 280) break;
+  text = build(cut(quiz, Math.max(30, 280 - weight(build('', n, ans)))), n, ans);
+  if (weight(text) <= 280) break;
+}
+const site = cfg.siteUrl.replace(/\/$/, '');
+const funUrl = a.fun && a.fun.title ? (Array.isArray(a.fun.body) && a.fun.body.length ? `${site}/bikkuri/${date}.html` : `${pageUrl}#fun`) : '';
+const reply = `きょうの記事はこちら（ふりがな・図解・クイズつき）\n${pageUrl}${funUrl ? `\n\nきょうのびっくりはこちら\n${funUrl}` : ''}`;
 
 console.log('--- 投稿 ---\n' + text + '\n--- 返信 ---\n' + reply);
 
