@@ -154,6 +154,10 @@ const MAIL = cfg.contactEmail || '';
 const mailLink = MAIL ? `<a href="mailto:${esc(MAIL)}">${esc(MAIL)}</a>` : '（お問い合わせ先を記入）';
 fs.mkdirSync(path.join(OUT, 'img'), { recursive: true });
 fs.copyFileSync('assets/operator.jpg', path.join(OUT, 'img', 'operator.jpg'));
+// ホーム画面に追加（アプリのように使える設定）。アイコンから開いたときは ?src=app が付くので、アクセス解析で見分けられる
+fs.mkdirSync(path.join(OUT, 'icons'), { recursive: true });
+for (const n of ['icon-192.png', 'icon-512.png']) fs.copyFileSync(path.join('assets/icons', n), path.join(OUT, 'icons', n));
+fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({ name: cfg.siteName, short_name: 'じじたね', description: cfg.tagline, lang: 'ja', start_url: '/?src=app', scope: '/', display: 'standalone', background_color: '#F5FAFE', theme_color: '#1D2B44', icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 2));
 const statics = [
   ['operator', '運営者について', `<div class="op-card"><img src="/img/operator.jpg" width="1000" height="618" alt="夕日の海を見ている、運営者と子どもの後ろ姿" loading="lazy"><div><h2>運営者：3児の父</h2><p>小6・小2・4歳の3人の子の父親です。上の子の中学受験にむけて、このサイトをつくりました。写真は、子どもと夕日を見ている後ろ姿です。</p></div></div>`
     + `<section class="op-sec"><h3>作ったきっかけ</h3><p>子どもが受験をすることになり、時事ニュースが必要になりました。こども新聞などを購読していますが、出る回数も中身の量も少なく、毎日のニュースにはおいつきません。そこで、<b>子どもでも読みやすく、わかりやすく、親子の会話のきっかけになるもの</b>を、自分で作ることにしました。</p></section>`

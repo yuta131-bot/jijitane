@@ -341,4 +341,30 @@
     var b = q.querySelector('.choice[data-i="' + pick + '"]'); if (b) answer(b, true);
   });
   showStamps();
+
+  /* ---------- ホーム画面に追加のおすすめ（3ページ目を見た人に、30日に1回まで） ---------- */
+  (function () {
+    var deferred = null;
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+    try { if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return; } catch (e) { return; }
+    var n = Number(ls.get('jt-pv') || 0) + 1; ls.set('jt-pv', String(n));
+    var last = Number(ls.get('jt-add') || 0);
+    if (n < 3 || Date.now() - last < 30 * 864e5) return;
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        if (document.querySelector('.jt-add')) return;
+        var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var box = document.createElement('div'); box.className = 'jt-add';
+        box.innerHTML = '<p>毎日1タップで、きょうのニュースが読めます。ホーム画面に追加しませんか？</p><div><button type="button" class="y">追加する</button><button type="button" class="n">あとで</button></div>';
+        var done = function () { ls.set('jt-add', String(Date.now())); box.classList.add('out'); setTimeout(function () { box.remove(); }, 400); };
+        box.querySelector('.n').onclick = done;
+        box.querySelector('.y').onclick = function () {
+          if (deferred) { deferred.prompt(); deferred.userChoice.then(done, done); return; }
+          box.querySelector('p').textContent = ios ? '画面下の共有ボタン（四角に上矢印）を押して、「ホーム画面に追加」を選んでください。' : 'ブラウザのメニュー（右上の点3つ）から「ホーム画面に追加」を選んでください。';
+          box.querySelector('div').innerHTML = '<button type="button" class="n">OK</button>'; box.querySelector('.n').onclick = done;
+        };
+        document.body.appendChild(box);
+      }, 6000);
+    });
+  })();
 })();

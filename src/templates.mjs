@@ -98,6 +98,9 @@ ${cfg.gscVerification ? `<meta name="google-site-verification" content="${esc(cf
 ${img ? `<meta property="og:image" content="${esc(img)}">\n<meta name="twitter:image" content="${esc(img)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.siteName)}" href="${base}/feed.xml">
+<link rel="manifest" href="${base}/manifest.webmanifest">
+<meta name="theme-color" content="#1D2B44">
+<link rel="apple-touch-icon" href="${base}/icons/icon-192.png">
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(LOGO.replace('class="logo" ', 'xmlns="http://www.w3.org/2000/svg" '))}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
