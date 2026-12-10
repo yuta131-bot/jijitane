@@ -206,11 +206,12 @@ export function articlePage({ cfg, a, prev, next, css, top = false, recent = [] 
   <div class="hero-tx"><p class="issue">${top ? 'きょうの号' : `${dt.y}年の号`}<span class="badge">3分で読める</span></p><p class="lead">${inline(a.intro || '')}</p>${TOOLS}</div>
 </section>
 ${toc}
+${top ? '<a class="sb-mini" href="#stampbook"><b>スタンプ帳</b><span id="sbmini">クイズに答えると、スタンプがたまります</span><em>くわしく ▾</em></a>' : ''}
+${articles}
 ${top ? stampBook() : ''}
 ${top ? fukaboriBand(base) : ''}
 ${top ? sheetBand(base) : ''}
 ${top ? matomeBand(base, cfg) : ''}
-${articles}
 ${a.fun && a.fun.text ? `<section class="fun" id="fun"><div class="fun-ic">${safeSvg(`<svg viewBox="0 0 128 128"><icon name="${esc(a.fun.icon || 'star')}" x="0" y="0" width="128"/></svg>`, 'fun')}</div><div class="fun-tx"><p class="fun-k">きょうのびっくり</p><h3>${inline(a.fun.title || '')}</h3><p>${inline(a.fun.text)}</p>${a.fun.source?.url ? `<small>出典：<a href="${esc(a.fun.source.url)}" target="_blank" rel="noopener">${esc(a.fun.source.title || '報道')}</a></small>` : ''}</div></section>` : ''}
 ${a.parent_note ? `<section class="pnote"><h3>わが家の会話から</h3>${a.news[a.parent_note_on] ? `<p class="pnote-on">${a.parent_note_on + 1}本目「<a href="#news${a.parent_note_on + 1}">${esc(plain(a.news[a.parent_note_on].short_title || a.news[a.parent_note_on].title))}</a>」を読んで</p>` : ''}<p>${esc(a.parent_note)}</p><small>運営者（小6の子の親）と子どもとの会話で話したことです</small></section>` : ''}
 ${(a.briefs || []).length ? `<section class="briefs"><h3>ひとことニュース</h3><ul>${a.briefs.map((b) => `<li>${inline(b)}</li>`).join('')}</ul></section>` : ''}

@@ -323,6 +323,7 @@
   function showStamps(just) {
     var n = stampDays().length;
     document.querySelectorAll('.streak').forEach(function (s) { if (!n) return; s.hidden = false; s.textContent = 'スタンプ ' + n + '個'; });
+    var mini = document.getElementById('sbmini'); if (mini && n) mini.textContent = 'スタンプ ' + n + '個・' + rankOf(n);
     var box = document.getElementById('stampbook');
     if (box) {
       box.querySelectorAll('.sb-badge').forEach(function (b) { b.classList.toggle('on', n >= Number(b.getAttribute('data-n'))); });
