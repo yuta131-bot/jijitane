@@ -406,3 +406,8 @@ svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino San
 .bk-ci{flex:0 0 52px}.bk-ci svg{display:block;width:52px;height:52px}
 .mt-card:has(.bk-ci){display:flex;align-items:center;gap:12px}
 @media(max-width:480px){.bk{padding:16px}.bk-top{flex-direction:column;text-align:center}.bk-ic{flex-basis:auto}}
+
+.bk-quiz{background:#EEF6FF;border:2px solid var(--ink);border-radius:16px;padding:14px 16px;margin:6px 0 20px}
+.bk-qh{display:flex;gap:10px;align-items:center;margin:0 0 10px}.bk-qh b{display:block;font-size:16px}.bk-qh small{color:var(--muted);font-size:12px}
+.bk-mas{flex:0 0 56px}.bk-mas svg{display:block;width:56px;height:56px;position:static}
+.bk-h{font-size:18px;margin:20px 0 6px}

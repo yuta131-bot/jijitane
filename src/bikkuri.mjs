@@ -1,6 +1,6 @@
 // 「きょうのびっくり」のミニ記事：fun に body（300〜500字）がある号だけ、/bikkuri/<日付>.html を作る
 import { esc, inline, plain, safeSvg, jpDate } from './markup.mjs';
-import { layout } from './templates.mjs';
+import { layout, MASCOT } from './templates.mjs';
 
 const baseOf = (cfg) => cfg.siteUrl.replace(/\/$/, '');
 const TOOLS = `<div class="hero-tools"><button type="button" class="ruby-toggle" aria-pressed="true">ふりがな：あり</button><span class="streak" hidden></span></div>`;
@@ -8,6 +8,11 @@ const TOOLS = `<div class="hero-tools"><button type="button" class="ruby-toggle"
 // すべての号から、ミニ記事のある fun を新しい順に集める
 export const bikkuriItems = (all) => all.filter((a) => a.fun && Array.isArray(a.fun.body) && a.fun.body.length).map((a) => ({ date: a.date, ...a.fun })).sort((x, y) => (x.date < y.date ? 1 : -1));
 
+const quizBlock = (f) => {
+  const q = f.quiz;
+  if (!q || !Array.isArray(q.choices) || q.choices.length < 2) return '';
+  return `<section class="bk-quiz"><div class="bk-qh"><span class="bk-mas">${MASCOT}</span><div><b>ニュース名人の「これ知ってる？」</b><small>こたえると、スタンプがふえるよ</small></div></div><div class="quiz mc" data-qid="${f.date}-fun" data-answer="${Number(q.answer) || 0}"><div class="qhead"><span class="qmark">Q</span><span>${inline(q.q)}</span></div><div class="choices">${q.choices.map((c, j) => `<button type="button" class="choice" data-i="${j}"><span class="cl">${'ABCD'[j]}</span><span>${inline(c)}</span></button>`).join('')}</div><div class="ans" hidden><b class="verdict"></b> ${inline(q.a)}</div></div></section>`;
+};
 const iconSvg = (f, prefix) => safeSvg(`<svg viewBox="0 0 128 128"><icon name="${esc(f.icon || 'star')}" x="0" y="0" width="128"/></svg>`, prefix);
 
 export function bikkuriPage({ cfg, css, f, prev, next, recent }) {
@@ -18,6 +23,8 @@ export function bikkuriPage({ cfg, css, f, prev, next, recent }) {
 <section class="hero hero-list"><div class="hero-tx"><span class="bk-badge">きょうのびっくり</span><h1>${inline(f.title)}</h1>${TOOLS}<p class="mt-upd">${esc(dt.label)}</p></div></section>
 <article class="bk">
 <div class="bk-top"><div class="bk-ic">${iconSvg(f, 'bk')}</div><p class="bk-lead">${inline(f.text)}</p></div>
+${quizBlock(f)}
+<h2 class="bk-h">くわしいおはなし</h2>
 ${f.body.map((p) => `<p>${inline(p)}</p>`).join('')}
 <div class="bk-why"><b>なんでだろう？</b><p>${inline(f.why)}</p></div>
 ${f.unit ? `<p class="bk-unit"><b>勉強とのつながり</b>${inline(f.unit)}</p>` : ''}

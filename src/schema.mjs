@@ -58,6 +58,15 @@ export function validate(a) {
         const wl = rb(f.why).length;
         if (typeof f.why !== 'string' || wl < 20 || wl > 100) e.push(`fun.why（なんでだろう？の答え）は20〜100字（いま${wl}字）`);
         if (typeof f.unit !== 'string' || !f.unit.trim()) e.push('fun.unit（勉強とのつながり。理科や社会の単元名を1行）がありません');
+        const qz = f.quiz;
+        if (qz === undefined) { if (String(a.date || '') >= '2026-12-12') e.push('fun.quiz（ニュース名人の「これ知ってる？」3択クイズ）が必要です'); }
+        else if (!qz || typeof qz.q !== 'string' || !qz.q.trim() || typeof qz.a !== 'string' || !qz.a.trim()) e.push('fun.quiz には q（問題）と a（答えの説明）が必要です');
+        else if (!Array.isArray(qz.choices) || qz.choices.length !== 3 || qz.choices.some((c) => typeof c !== 'string' || !c.trim())) e.push('fun.quiz.choices は3つの選択肢（文字列）');
+        else if (!Number.isInteger(qz.answer) || qz.answer < 0 || qz.answer > 2) e.push('fun.quiz.answer は0〜2の番号');
+        else {
+          const L = /正しいのは\s*([A-C])/.exec(qz.a);
+          if (L && 'ABC'.indexOf(L[1]) !== qz.answer) e.push(`fun.quiz.a の「正しいのは${L[1]}」が answer（${'ABC'[qz.answer]}）とちがいます`);
+        }
       }
     }
   }
