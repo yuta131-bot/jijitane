@@ -36,7 +36,8 @@ jobs:
         run: node scripts/post-meta.mjs
       - name: YouTube に上げる（公開・子ども向け）
         id: yt
-        if: always() && (github.event_name == 'schedule' || inputs.force_post)
+        # 2026-12-14 YouTube への自動投稿は止めました（再開するときは、下の行の「false && 」を消す）
+        if: false && always() && (github.event_name == 'schedule' || inputs.force_post)
         env:
           GH_TOKEN: ${{ github.token }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}

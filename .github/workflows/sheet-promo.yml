@@ -117,7 +117,8 @@ jobs:
           path: dist-video/sheet-*.mp4
       - name: YouTube ショートに上げる（公開・子ども向け）
         id: yt
-        if: ${{ !inputs.dry_run && steps.video.outcome == 'success' }}
+        # 2026-12-14 YouTube への自動投稿は止めました（再開するときは、下の行の「false && 」を消す）
+        if: ${{ false && !inputs.dry_run && steps.video.outcome == 'success' }}
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
