@@ -39,6 +39,13 @@ export function validate(a) {
     if (m.steps !== undefined && !Array.isArray(m.steps)) e.push('math.steps は配列');
   }
   if (a.fun !== undefined) {
+    if (String(a.date || '') >= '2026-12-22') {
+      const st = a.sns_text;
+      if (typeof st !== 'string' || !st.trim()) e.push('sns_text（SNS用の一言・120〜160字）が必要です');
+      else if (/[{}|]/.test(st) || st.length < 100 || st.length > 170) e.push(`sns_text はふりがな記法なしで120〜160字（いま${st.length}字）`);
+      else if (!/くわしくは→\s*$/.test(st)) e.push('sns_text の最後は「くわしくは→」にしてください');
+      (a.news || []).forEach((n, i) => { const tl = String(n.talk || '').replace(/\{([^|}]*)\|[^}]*\}/g, '$1').length; if (tl > 50) e.push(`news[${i}].talk は40字以内（いま${tl}字）`); });
+    }
     const f = a.fun;
     if (!f || typeof f !== 'object') e.push('fun はオブジェクトにしてください');
     else {
