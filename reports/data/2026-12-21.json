@@ -1,0 +1,1107 @@
+{
+ "site": "https://jijitane.com",
+ "generated_at": "2026-12-21T01:43:48.663Z",
+ "period": {
+  "this_week": [
+   "2026-12-14",
+   "2026-12-20"
+  ],
+  "last_week": [
+   "2026-12-07",
+   "2026-12-13"
+  ]
+ },
+ "this_week": {
+  "pageviews": 430,
+  "visits": 213,
+  "daily": [
+   {
+    "date": "2026-12-14",
+    "pageviews": 126,
+    "visits": 66
+   },
+   {
+    "date": "2026-12-15",
+    "pageviews": 48,
+    "visits": 31
+   },
+   {
+    "date": "2026-12-16",
+    "pageviews": 50,
+    "visits": 23
+   },
+   {
+    "date": "2026-12-17",
+    "pageviews": 44,
+    "visits": 26
+   },
+   {
+    "date": "2026-12-18",
+    "pageviews": 42,
+    "visits": 18
+   },
+   {
+    "date": "2026-12-19",
+    "pageviews": 68,
+    "visits": 28
+   },
+   {
+    "date": "2026-12-20",
+    "pageviews": 52,
+    "visits": 21
+   }
+  ],
+  "pages": [
+   {
+    "key": "/",
+    "pageviews": 57
+   },
+   {
+    "key": "/matome/2026-12",
+    "pageviews": 32
+   },
+   {
+    "key": "/news/2026-12-15",
+    "pageviews": 26
+   },
+   {
+    "key": "/sheets/",
+    "pageviews": 18
+   },
+   {
+    "key": "/news/2026-12-17",
+    "pageviews": 18
+   },
+   {
+    "key": "/matome/2027",
+    "pageviews": 17
+   },
+   {
+    "key": "/matome/2027-ranking",
+    "pageviews": 12
+   },
+   {
+    "key": "/sheets/nenpyo",
+    "pageviews": 12
+   },
+   {
+    "key": "/news/2026-12-19",
+    "pageviews": 12
+   },
+   {
+    "key": "/sheets/kenpo-sanken",
+    "pageviews": 10
+   },
+   {
+    "key": "/matome/",
+    "pageviews": 9
+   },
+   {
+    "key": "/weekly/2026-12-07",
+    "pageviews": 9
+   },
+   {
+    "key": "/subject/rika",
+    "pageviews": 9
+   },
+   {
+    "key": "/sheets/nenpyo-goro",
+    "pageviews": 8
+   },
+   {
+    "key": "/news/2026-12-16",
+    "pageviews": 7
+   },
+   {
+    "key": "/sheets/rekishi-jinbutsu",
+    "pageviews": 6
+   },
+   {
+    "key": "/sheets/kotowaza",
+    "pageviews": 6
+   },
+   {
+    "key": "/sheets/tani-wariai",
+    "pageviews": 6
+   },
+   {
+    "key": "/news/2026-12-14",
+    "pageviews": 5
+   },
+   {
+    "key": "/sheets/seibutsu",
+    "pageviews": 5
+   }
+  ],
+  "referrers": [
+   {
+    "key": "（サイト内）",
+    "pageviews": 217
+   },
+   {
+    "key": "（直接・不明）",
+    "pageviews": 149
+   },
+   {
+    "key": "www.facebook.com",
+    "pageviews": 16
+   },
+   {
+    "key": "www.bing.com",
+    "pageviews": 14
+   },
+   {
+    "key": "search.yahoo.co.jp",
+    "pageviews": 10
+   },
+   {
+    "key": "l.threads.com",
+    "pageviews": 8
+   },
+   {
+    "key": "chatgpt.com",
+    "pageviews": 6
+   },
+   {
+    "key": "l.instagram.com",
+    "pageviews": 5
+   },
+   {
+    "key": "m.facebook.com",
+    "pageviews": 2
+   },
+   {
+    "key": "m.baidu.com",
+    "pageviews": 1
+   },
+   {
+    "key": "l.meta.ai",
+    "pageviews": 1
+   },
+   {
+    "key": "jp.naver.line.android",
+    "pageviews": 1
+   }
+  ],
+  "devices": [
+   {
+    "key": "mobile",
+    "pageviews": 239
+   },
+   {
+    "key": "desktop",
+    "pageviews": 177
+   },
+   {
+    "key": "tablet",
+    "pageviews": 14
+   }
+  ],
+  "countries": [
+   {
+    "key": "JP",
+    "pageviews": 348
+   },
+   {
+    "key": "CN",
+    "pageviews": 35
+   },
+   {
+    "key": "US",
+    "pageviews": 24
+   },
+   {
+    "key": "TW",
+    "pageviews": 12
+   },
+   {
+    "key": "SE",
+    "pageviews": 4
+   },
+   {
+    "key": "SG",
+    "pageviews": 4
+   },
+   {
+    "key": "VN",
+    "pageviews": 1
+   },
+   {
+    "key": "CA",
+    "pageviews": 1
+   }
+  ],
+  "line": [
+   {
+    "key": "side",
+    "pageviews": 3
+   },
+   {
+    "key": "sheet-kotowaza",
+    "pageviews": 1
+   },
+   {
+    "key": "sheet-keizai",
+    "pageviews": 1
+   },
+   {
+    "key": "sheet-kankyo-kagaku",
+    "pageviews": 1
+   }
+  ]
+ },
+ "last_week": {
+  "pageviews": 580,
+  "visits": 280,
+  "daily": [
+   {
+    "date": "2026-12-07",
+    "pageviews": 30,
+    "visits": 10
+   },
+   {
+    "date": "2026-12-08",
+    "pageviews": 70,
+    "visits": 30
+   },
+   {
+    "date": "2026-12-09",
+    "pageviews": 50,
+    "visits": 10
+   },
+   {
+    "date": "2026-12-10",
+    "pageviews": 170,
+    "visits": 50
+   },
+   {
+    "date": "2026-12-11",
+    "pageviews": 50,
+    "visits": 30
+   },
+   {
+    "date": "2026-12-12",
+    "pageviews": 50,
+    "visits": 40
+   },
+   {
+    "date": "2026-12-13",
+    "pageviews": 160,
+    "visits": 110
+   }
+  ],
+  "pages": [
+   {
+    "key": "/",
+    "pageviews": 120
+   },
+   {
+    "key": "/matome/2026-12",
+    "pageviews": 60
+   },
+   {
+    "key": "/sheets/kotowaza",
+    "pageviews": 20
+   },
+   {
+    "key": "/matome/2027-ranking",
+    "pageviews": 20
+   },
+   {
+    "key": "/subject/shakai",
+    "pageviews": 20
+   },
+   {
+    "key": "/news/2026-12-10",
+    "pageviews": 20
+   },
+   {
+    "key": "/units",
+    "pageviews": 20
+   },
+   {
+    "key": "/matome/2027",
+    "pageviews": 20
+   },
+   {
+    "key": "/study/nihonshi-nenpyo",
+    "pageviews": 20
+   },
+   {
+    "key": "/sheets/nenpyo-goro",
+    "pageviews": 20
+   },
+   {
+    "key": "/news/2026-12-08",
+    "pageviews": 10
+   },
+   {
+    "key": "/subject/rika",
+    "pageviews": 10
+   },
+   {
+    "key": "/news/2026-12-07",
+    "pageviews": 10
+   },
+   {
+    "key": "/weekly/2026-11-30",
+    "pageviews": 10
+   },
+   {
+    "key": "/sheets/rekishi-jinbutsu",
+    "pageviews": 10
+   },
+   {
+    "key": "/sheets/nenpyo",
+    "pageviews": 10
+   },
+   {
+    "key": "/news/2026-12-02",
+    "pageviews": 10
+   },
+   {
+    "key": "/sheets/",
+    "pageviews": 10
+   },
+   {
+    "key": "/news/2026-12-06",
+    "pageviews": 10
+   },
+   {
+    "key": "/matome/",
+    "pageviews": 10
+   }
+  ],
+  "referrers": [
+   {
+    "key": "（サイト内）",
+    "pageviews": 300
+   },
+   {
+    "key": "（直接・不明）",
+    "pageviews": 190
+   },
+   {
+    "key": "search.yahoo.co.jp",
+    "pageviews": 50
+   },
+   {
+    "key": "chatgpt.com",
+    "pageviews": 20
+   },
+   {
+    "key": "www.facebook.com",
+    "pageviews": 10
+   },
+   {
+    "key": "l.threads.com",
+    "pageviews": 10
+   }
+  ],
+  "devices": [
+   {
+    "key": "mobile",
+    "pageviews": 290
+   },
+   {
+    "key": "desktop",
+    "pageviews": 250
+   },
+   {
+    "key": "tablet",
+    "pageviews": 40
+   }
+  ],
+  "countries": [
+   {
+    "key": "JP",
+    "pageviews": 440
+   },
+   {
+    "key": "CN",
+    "pageviews": 70
+   },
+   {
+    "key": "US",
+    "pageviews": 40
+   },
+   {
+    "key": "SG",
+    "pageviews": 20
+   },
+   {
+    "key": "IE",
+    "pageviews": 10
+   }
+  ],
+  "line": [
+   {
+    "key": "side",
+    "pageviews": 10
+   }
+  ]
+ },
+ "change_pct": {
+  "pageviews": -25.9,
+  "visits": -23.9
+ },
+ "x_posts": {
+  "this_week": 7,
+  "est_cost_usd": 1.51,
+  "total_posts": 54,
+  "bought_usd": 20,
+  "est_remaining_usd": 8.39,
+  "est_days_left": 39,
+  "low": false
+ },
+ "articles_published": [
+  "2026-12-14.json",
+  "2026-12-15.json",
+  "2026-12-16.json",
+  "2026-12-17.json",
+  "2026-12-18.json",
+  "2026-12-19.json",
+  "2026-12-20.json"
+ ],
+ "sns": {
+  "period": {
+   "this_week": [
+    "2026-12-14",
+    "2026-12-20"
+   ],
+   "last_week": [
+    "2026-12-07",
+    "2026-12-13"
+   ]
+  },
+  "errors": {},
+  "x": {
+   "followers": 13,
+   "posts": [
+    {
+     "date": "2026-12-07",
+     "impressions": 32,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    },
+    {
+     "date": "2026-12-08",
+     "impressions": 28,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    },
+    {
+     "date": "2026-12-09",
+     "impressions": 30,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    },
+    {
+     "date": "2026-12-10",
+     "impressions": 1,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    },
+    {
+     "date": "2026-12-11",
+     "impressions": 2,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    },
+    {
+     "date": "2026-12-12",
+     "impressions": 2,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    },
+    {
+     "date": "2026-12-13",
+     "impressions": 12,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    },
+    {
+     "date": "2026-12-14",
+     "impressions": 9,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    },
+    {
+     "date": "2026-12-15",
+     "impressions": 5,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    },
+    {
+     "date": "2026-12-16",
+     "impressions": 4,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    },
+    {
+     "date": "2026-12-17",
+     "impressions": 2,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    },
+    {
+     "date": "2026-12-18",
+     "impressions": 4,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    },
+    {
+     "date": "2026-12-19",
+     "impressions": 1,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    },
+    {
+     "date": "2026-12-20",
+     "impressions": 2,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    },
+    {
+     "date": "2026-12-21",
+     "impressions": 2,
+     "likes": 0,
+     "reposts": 0,
+     "replies": 1,
+     "bookmarks": 0
+    }
+   ],
+   "this_week": {
+    "posts": 7,
+    "impressions": 27,
+    "likes": 0,
+    "reposts": 0,
+    "bookmarks": 0
+   },
+   "last_week": {
+    "posts": 7,
+    "impressions": 107,
+    "likes": 0,
+    "reposts": 0,
+    "bookmarks": 0
+   }
+  },
+  "threads": {
+   "followers": 10,
+   "posts": [
+    {
+     "date": "2026-12-07",
+     "views": 176,
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
+     "date": "2026-12-08",
+     "views": 103,
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
+     "date": "2026-12-09",
+     "views": 27,
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
+     "date": "2026-12-10",
+     "views": 160,
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
+     "date": "2026-12-11",
+     "views": 142,
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
+     "date": "2026-12-12",
+     "views": 113,
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
+     "date": "2026-12-13",
+     "views": 325,
+     "likes": 3,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
+     "date": "2026-12-14",
+     "views": 160,
+     "likes": 1,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
+     "date": "2026-12-15",
+     "views": 24,
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
+     "date": "2026-12-16",
+     "views": 80,
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
+     "date": "2026-12-17",
+     "views": 31,
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
+     "date": "2026-12-18",
+     "views": 75,
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
+     "date": "2026-12-19",
+     "views": 86,
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
+     "date": "2026-12-20",
+     "views": 91,
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    },
+    {
+     "date": "2026-12-21",
+     "views": 48,
+     "likes": 0,
+     "replies": 0,
+     "reposts": 0,
+     "quotes": 0,
+     "shares": 0
+    }
+   ],
+   "this_week": {
+    "posts": 7,
+    "views": 547,
+    "likes": 1,
+    "replies": 0,
+    "reposts": 0,
+    "shares": 0
+   },
+   "last_week": {
+    "posts": 7,
+    "views": 1046,
+    "likes": 3,
+    "replies": 0,
+    "reposts": 0,
+    "shares": 0
+   }
+  },
+  "instagram": {
+   "followers": 121,
+   "media_count": 141,
+   "posts": [
+    {
+     "date": "2026-12-08",
+     "kind": "朝のまとめ",
+     "views": 59,
+     "reach": 51,
+     "likes": 0,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0
+    },
+    {
+     "date": "2026-12-09",
+     "kind": "朝のまとめ",
+     "views": 75,
+     "reach": 63,
+     "likes": 0,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0
+    },
+    {
+     "date": "2026-12-10",
+     "kind": "朝のまとめ",
+     "views": 54,
+     "reach": 39,
+     "likes": 0,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0
+    },
+    {
+     "date": "2026-12-11",
+     "kind": "朝のまとめ",
+     "views": 90,
+     "reach": 80,
+     "likes": 0,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0
+    },
+    {
+     "date": "2026-12-12",
+     "kind": "朝のまとめ",
+     "views": 165,
+     "reach": 157,
+     "likes": 1,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 1
+    },
+    {
+     "date": "2026-12-13",
+     "kind": "朝のまとめ",
+     "views": 126,
+     "reach": 113,
+     "likes": 0,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0
+    },
+    {
+     "date": "2026-12-14",
+     "kind": "朝のまとめ",
+     "views": 37,
+     "reach": 27,
+     "likes": 0,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0
+    },
+    {
+     "date": "2026-12-16",
+     "kind": "朝のまとめ",
+     "views": 85,
+     "reach": 71,
+     "likes": 1,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 2
+    },
+    {
+     "date": "2026-12-17",
+     "kind": "朝のまとめ",
+     "views": 123,
+     "reach": 108,
+     "likes": 1,
+     "comments": 0,
+     "saved": 1,
+     "shares": 0,
+     "total_interactions": 2
+    },
+    {
+     "date": "2026-12-18",
+     "kind": "朝のまとめ",
+     "views": 99,
+     "reach": 110,
+     "likes": 1,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 1
+    },
+    {
+     "date": "2026-12-19",
+     "kind": "朝のまとめ",
+     "views": 132,
+     "reach": 113,
+     "likes": 0,
+     "comments": 0,
+     "saved": 0,
+     "shares": 1,
+     "total_interactions": 1
+    },
+    {
+     "date": "2026-12-19",
+     "kind": "夕方のクイズ",
+     "views": 155,
+     "reach": 132,
+     "likes": 2,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 2
+    },
+    {
+     "date": "2026-12-20",
+     "kind": "朝のまとめ",
+     "views": 117,
+     "reach": 111,
+     "likes": 0,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0
+    },
+    {
+     "date": "2026-12-20",
+     "kind": "夕方のクイズ",
+     "views": 128,
+     "reach": 108,
+     "likes": 1,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 1
+    },
+    {
+     "date": "2026-12-21",
+     "kind": "朝のまとめ",
+     "views": 4,
+     "reach": 3,
+     "likes": 0,
+     "comments": 0,
+     "saved": 0,
+     "shares": 0,
+     "total_interactions": 0
+    }
+   ],
+   "this_week": {
+    "posts": 8,
+    "views": 876,
+    "reach": 780,
+    "likes": 6,
+    "comments": 0,
+    "saved": 1,
+    "shares": 1
+   },
+   "last_week": {
+    "posts": 6,
+    "views": 569,
+    "reach": 503,
+    "likes": 1,
+    "comments": 0,
+    "saved": 0,
+    "shares": 0
+   },
+   "by_kind": {
+    "朝のまとめ": {
+     "this_week": {
+      "posts": 6,
+      "views": 593,
+      "reach": 540,
+      "likes": 3,
+      "comments": 0,
+      "saved": 1,
+      "shares": 1
+     },
+     "last_week": {
+      "posts": 6,
+      "views": 569,
+      "reach": 503,
+      "likes": 1,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
+     }
+    },
+    "夕方のクイズ": {
+     "this_week": {
+      "posts": 2,
+      "views": 283,
+      "reach": 240,
+      "likes": 3,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
+     },
+     "last_week": {
+      "posts": 0,
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
+     }
+    }
+   }
+  },
+  "youtube": {
+   "subscribers": 1,
+   "total_views": 50,
+   "video_count": 85,
+   "posts": [
+    {
+     "date": "2026-12-08",
+     "title": "【中学受験・保護者の方へ】12月8日の時事3本｜ダイアウルフ似、5頭に ほか #shorts",
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "date": "2026-12-09",
+     "title": "【中学受験・保護者の方へ】12月9日の時事3本｜ローマン望遠鏡の初画像 ほか #shorts",
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "date": "2026-12-10",
+     "title": "【中学受験・保護者の方へ】12月10日の時事3本｜ノーベル賞の授賞式 ほか #shorts",
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "date": "2026-12-11",
+     "title": "【中学受験・保護者の方へ】12月11日の時事3本｜11月の気温、初の2度超え ほか #shorts",
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "date": "2026-12-12",
+     "title": "【中学受験・保護者の方へ】12月12日の時事3本｜ウィシュマさん訴訟、国に賠償命令 ほか #shorts",
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "date": "2026-12-12",
+     "title": "【覚えるシート】防災・天気（台風・地震・火山） #中学受験 #shorts",
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "date": "2026-12-13",
+     "title": "【中学受験・保護者の方へ】12月13日の時事3本｜硫黄島の噴火、溶岩流を確認 ほか #shorts",
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "date": "2026-12-13",
+     "title": "【覚えるシート】月・太陽・星・惑星 #中学受験 #shorts",
+     "views": 1,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "date": "2026-12-14",
+     "title": "【中学受験・保護者の方へ】12月14日の時事3本｜企業の景気、35年ぶりの高さ ほか #shorts",
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    },
+    {
+     "date": "2026-12-14",
+     "title": "【覚えるシート】経済・税金・くらし #中学受験 #shorts",
+     "views": 0,
+     "likes": 0,
+     "comments": 0
+    }
+   ],
+   "this_week": {
+    "posts": 2,
+    "views": 0,
+    "likes": 0
+   },
+   "last_week": {
+    "posts": 8,
+    "views": 1,
+    "likes": 0
+   }
+  },
+  "line": {
+   "now": {
+    "date": "2026-12-19",
+    "followers": 10,
+    "blocks": 1,
+    "status": "ready"
+   },
+   "week_ago": {
+    "date": "2026-12-12",
+    "followers": 9,
+    "blocks": 1,
+    "status": "ready"
+   },
+   "messages_this_month": 0
+  }
+ }
+}
