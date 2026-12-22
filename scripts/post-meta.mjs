@@ -39,7 +39,24 @@ async function call(url, params, method = 'POST') {
 const errors = [];
 
 // ---------- Threads ----------
-if (quiz) console.log('クイズ動画は Instagram だけに投稿します');
+if (quiz) {
+  // 夕方：別のクイズを文章だけで Threads に投稿する（朝と同じ号へのリンクつき。画像なしなので失敗しにくい）
+  if (process.env.THREADS_TOKEN && (!state[date].threads_quiz || force)) {
+    try {
+      const T = 'https://graph.threads.net/v1.0';
+      const token = process.env.THREADS_TOKEN;
+      const qa = a.news.filter((n) => n.quiz && n.quiz.q);
+      const pick = qa[1] || qa[0];
+      if (!pick) throw new Error('クイズの問題がありません');
+      const qtext = `${dt.short}の夕方クイズ🌱\n\nQ. ${plain(pick.quiz.q)}\n\nみなさんの予想はどうですか？ 答えと図解は、きょうの号に👇\n${base}/news/${date}.html\n\n#中学受験 #時事問題`;
+      const body = [...qtext].slice(0, 500).join('');
+      const c = await call(`${T}/me/threads`, { media_type: 'TEXT', text: body, access_token: token });
+      const p = await call(`${T}/me/threads_publish`, { creation_id: c.id, access_token: token });
+      state[date].threads_quiz = { id: p.id, at: new Date().toISOString() };
+      console.log('Threads に夕方クイズを投稿しました:', p.id);
+    } catch (e) { errors.push(`Threads（夕方）：${e.message}`); }
+  } else console.log(process.env.THREADS_TOKEN ? 'Threads（夕方）は投稿済みです' : 'THREADS_TOKEN がないので Threads は投稿しません');
+}
 else if (process.env.THREADS_TOKEN && (!state[date].threads || force)) {
   try {
     const T = 'https://graph.threads.net/v1.0';

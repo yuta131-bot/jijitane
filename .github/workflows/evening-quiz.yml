@@ -1,4 +1,4 @@
-# 毎日18時（日本時間）に、夕方のクイズ動画を Instagram のリールと YouTube ショートに投稿する
+# 毎日18時（日本時間）に、夕方のクイズ動画を Instagram のリールに、クイズの文章を Threads に投稿する
 #   動画は朝の「ショート動画を作る」で作っておく（Releases の short-日付-quiz.mp4）
 name: 夕方のクイズ動画を投稿
 on:
@@ -26,13 +26,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Instagram に投稿
+      - name: Instagram と Threads に投稿
         id: ig
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           POST_MODE: quiz
           FORCE_POST: ${{ inputs.force_post }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
         run: node scripts/post-meta.mjs
       - name: YouTube に上げる（公開・子ども向け）
         id: yt
