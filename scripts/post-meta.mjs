@@ -48,7 +48,7 @@ if (quiz) {
       const qa = a.news.filter((n) => n.quiz && n.quiz.q);
       const pick = qa[1] || qa[0];
       if (!pick) throw new Error('クイズの問題がありません');
-      const qtext = `${dt.short}の夕方クイズ🌱\n\nQ. ${plain(pick.quiz.q)}\n\nみなさんの予想はどうですか？ 答えと図解は、きょうの号に👇\n${base}/news/${date}.html\n\n#中学受験 #時事問題`;
+      const qtext = `${dt.short}の夕方クイズ🌱\n\nQ. ${plain(pick.quiz.q)}\n\nお子さん、答えられそうですか？ 予想をリプライで教えてください。\n答えと図解はこちら👇\n${base}/news/${date}.html\n\n#中学受験`;
       const body = [...qtext].slice(0, 500).join('');
       const c = await call(`${T}/me/threads`, { media_type: 'TEXT', text: body, access_token: token });
       const p = await call(`${T}/me/threads_publish`, { creation_id: c.id, access_token: token });
@@ -61,7 +61,7 @@ else if (process.env.THREADS_TOKEN && (!state[date].threads || force)) {
   try {
     const T = 'https://graph.threads.net/v1.0';
     const token = process.env.THREADS_TOKEN;
-    const text = `${dt.short}の${cfg.siteName}🌱\n\n${lines}\n\nQ. ${plain(a.news[0].quiz.q)}\n答えは図解つきでサイトに👇\n${base}/news/${date}.html\n\n#中学受験`;
+    const text = `Q. ${plain(a.news[0].quiz.q)}\n\nお子さん、答えられそうですか？ 予想をリプライで教えてください。\n答えと図解はこちら👇\n${base}/news/${date}.html\n\n${dt.short}の中学受験ニュース\n${lines}\n\n#中学受験`;
     // Meta が画像を取りに来て失敗する（取得失敗・タイムアウト）ことがあるので、2回まで試し、だめなら画像なし（文章とリンクだけ）で投稿する
     const imgUrl = `${base}/og/${date}.png`;
     try { const h = await fetch(imgUrl, { method: 'HEAD' }); console.log('画像の確認:', h.status, h.headers.get('content-type'), h.headers.get('content-length')); } catch (e) { console.log('画像の確認に失敗:', e.message); }
