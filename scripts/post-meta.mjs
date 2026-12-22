@@ -61,12 +61,24 @@ else if (process.env.THREADS_TOKEN && (!state[date].threads || force)) {
   try {
     const T = 'https://graph.threads.net/v1.0';
     const token = process.env.THREADS_TOKEN;
-    const text = `Q. ${plain(a.news[0].quiz.q)}\n\nお子さん、答えられそうですか？ 予想をリプライで教えてください。\n答えと図解はこちら👇\n${base}/news/${date}.html\n\n${dt.short}の中学受験ニュース\n${lines}\n\n#中学受験`;
+    const brief = (n) => `${plain(n.caption || n.short_title || n.title).replace(/（図はイメージ）/g, '')}`;
+    const lines2 = a.news.map((n, i) => `${'①②③'[i]}${plain(n.short_title || n.title)}：${[...brief(n)].slice(0, 48).join('')}`).join('\n');
+    const text = `Q. ${plain(a.news[0].quiz.q)}\n\nお子さん、答えられそうですか？ 予想をリプライで教えてください。\n答えと図解はこちら👇\n${base}/news/${date}.html\n\n${dt.short}の中学受験ニュース\n${lines2}\n\n#中学受験`;
     // Meta が画像を取りに来て失敗する（取得失敗・タイムアウト）ことがあるので、2回まで試し、だめなら画像なし（文章とリンクだけ）で投稿する
     const imgUrl = `${base}/og/${date}.png`;
     try { const h = await fetch(imgUrl, { method: 'HEAD' }); console.log('画像の確認:', h.status, h.headers.get('content-type'), h.headers.get('content-length')); } catch (e) { console.log('画像の確認に失敗:', e.message); }
     const body = [...text].slice(0, 500).join('');
     let c;
+    // まず4枚のスライド（表紙＋ニュース①〜③の要点カード）で投稿する。だめなら、表紙1枚→文章だけ、の順に切りかえる
+    try {
+      const urls = [imgUrl, ...a.news.map((_, i) => `${base}/og/${date}-${i + 1}.png`)];
+      for (const u of urls.slice(1)) { const h = await fetch(u, { method: 'HEAD' }); if (!h.ok) throw new Error(`要点カードがありません（${h.status}）${u}`); }
+      const kids = [];
+      for (const u of urls) kids.push((await call(`${T}/me/threads`, { media_type: 'IMAGE', image_url: u, is_carousel_item: 'true', access_token: token })).id);
+      await sleep(15000);
+      c = await call(`${T}/me/threads`, { media_type: 'CAROUSEL', children: kids.join(','), text: body, access_token: token });
+      console.log('Threads は4枚のスライドで投稿します');
+    } catch (e) { c = undefined; console.log('Threads スライドは失敗（1枚の画像に切りかえます）: ' + e.message.slice(0, 200)); }
     for (let attempt = 1; attempt <= 2 && !c; attempt++) {
       try { c = await call(`${T}/me/threads`, { media_type: 'IMAGE', image_url: imgUrl, text: body, access_token: token }); }
       catch (e) { console.log(`Threads 画像つき（${attempt}回目）失敗: ${e.message.slice(0, 200)}`); if (attempt < 2) await sleep(20000); }

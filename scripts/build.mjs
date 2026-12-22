@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { articlePage, listPage, staticPage, newsPage, glossaryPage, unitsPage } from '../src/templates.mjs';
-import { renderCard, renderSiteCard } from '../src/card.mjs';
+import { renderCard, renderSiteCard, renderNewsCards } from '../src/card.mjs';
 import { esc, plain, jpDate, setSayKeys } from '../src/markup.mjs';
 import { sayKeys } from '../src/readings.mjs';
 import { validate, validateMatome } from '../src/schema.mjs';
@@ -69,6 +69,7 @@ for (let i = 0; i < all.length; i++) {
   const html = articlePage({ cfg, css, a, prev: all[i - 1]?.date, next: all[i + 1]?.date, recent: desc.filter((x) => x.date !== a.date) });
   fs.writeFileSync(path.join(OUT, 'news', `${a.date}.html`), html);
   await renderCard(a, cfg, path.join(OUT, 'og', `${a.date}.png`));
+  if (i >= all.length - 7) await renderNewsCards(a, cfg, path.join(OUT, 'og')); // Threads の2〜4枚目（ニュース1本ごとの要点カード。直近7号だけ）
   a.news.forEach((n, j) => fs.writeFileSync(path.join(OUT, 'news', `${a.date}-${j + 1}.html`), newsPage({ cfg, css, a, i: j, recent: desc.filter((x) => x.date !== a.date) })));
 }
 

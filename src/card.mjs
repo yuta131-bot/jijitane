@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import { esc, plain, jpDate } from './markup.mjs';
+import { ARTS, iconBody } from './arts.mjs';
 
 const FONT_DIR = path.resolve('fonts');
 const FONTS = {
@@ -111,4 +112,85 @@ export async function renderSiteCard(cfg, outPath) {
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, png);
   return png;
+}
+
+// ---------- Threads 用：ニュース1本ごとの要点カード（1200x675 PNG。2〜4枚目に使う） ----------
+// 幅（全角2・半角1）で折り返す。maxLines を超えたら「…」で切る
+function wrapLines(s, maxW, maxLines) {
+  const lines = []; let cur = '', w = 0;
+  for (const ch of s) {
+    const cw = /[\x00-\x7f]/.test(ch) ? 1 : 2;
+    if (w + cw > maxW && cur && !'。、」）！？'.includes(ch)) { lines.push(cur); cur = ''; w = 0; }
+    cur += ch; w += cw;
+  }
+  if (cur) lines.push(cur);
+  if (lines.length > maxLines) { const t = lines.slice(0, maxLines); t[maxLines - 1] = clip(t[maxLines - 1], maxW - 2).replace(/…?$/, '…'); return t; }
+  return lines;
+}
+
+// 図解で使っているイラスト（部品 art → なければ icon）を1つ選ぶ。なければ教科ごとの絵
+const HERO_SKIP = new Set(['speech-balloon', 'laptop', 'paintbrush', 'cloud']);
+function hero(n, cx, cy, size) {
+  const sv = String(n.svg || '');
+  const art = [...sv.matchAll(/<art\b[^>]*?name="([^"]+)"/gi)].map((m) => m[1]).find((k) => ARTS[k] && !['person', 'car'].includes(k));
+  if (art) {
+    const A = ARTS[art]; const k = Math.min((size * 1.15) / A.W, (size * 1.15) / A.H);
+    const w = A.W * k, h = A.H * k;
+    return `<svg x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" viewBox="0 0 ${A.W} ${A.H}" overflow="visible">${A.f({})}</svg>`;
+  }
+  const names = [...sv.matchAll(/<icon\b[^>]*?name="([^"]+)"/gi)].map((m) => m[1]).filter((k) => !HERO_SKIP.has(k) && iconBody(k));
+  // 図解にイラストがないときは、見出しの言葉から選び、それもなければ教科の絵にする
+  const KW = [[/地震|震度|津波/, 'warning'], [/選挙|投票/, 'ballot-box-with-ballot'], [/予算|円|物価|経済|貿易|関税|賃金|金利/, 'money-bag'], [/台風|大雨|豪雨|天気|気温/, 'cyclone'], [/宇宙|ロケット|衛星/, 'rocket'], [/会談|条約|協定|首脳/, 'handshake'], [/国会|法案|政府|首相|内閣|裁判/, 'classical-building'], [/病院|感染|ウイルス|医療/, 'hospital'], [/環境|温暖化|森|生き物|動物/, 'deciduous-tree'], [/電力|電気|エネルギー|原発/, 'high-voltage'], [/空港|飛行機|航空/, 'airplane'], [/世界|国連|国際/, 'globe-showing-asia-australia']];
+  const t = plain(n.short_title || n.title);
+  const byWord = (KW.find(([re]) => re.test(t)) || [])[1];
+  const dflt = { rika: 'microscope', shakai: 'newspaper' }[n.subject_key] || 'light-bulb';
+  const body = iconBody(names[0] || byWord || dflt) || iconBody('light-bulb');
+  return `<svg x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}" viewBox="0 0 128 128" overflow="visible">${body}</svg>`;
+}
+
+export function newsCardSvg(a, cfg, idx) {
+  const dt = jpDate(a.date);
+  const n = a.news[idx];
+  const colors = { rika: '#1E9A72', shakai: '#DB7420', other: '#2E78C9' };
+  const tints = { rika: '#E3F6EE', shakai: '#FFF0DD', other: '#E4F0FC' };
+  const key = colors[n.subject_key] ? n.subject_key : 'other';
+  const c = colors[key], tint = tints[key];
+  const subject = plain(n.subject || '').split('（')[0];
+  const title = wrapLines(plain(n.short_title || n.title), 30, 2);
+  const pts = (n.points || []).slice(0, 3).map((p) => wrapLines(plain(p), 60, 3));
+  const titleSvg = title.map((t, i) => `<text x="70" y="${292 + i * 58}" font-size="50" font-weight="700" fill="#1D2B44">${esc(t)}</text>`).join('');
+  let y = 372;
+  const bullets = pts.map((ls) => {
+    const h = ls.length * 36;
+    const out = `<rect x="70" y="${y - 30}" width="1060" height="${h + 18}" rx="18" fill="#fff" stroke="${c}" stroke-width="3"/><circle cx="100" cy="${y - 11}" r="9" fill="${c}"/>`
+      + ls.map((t, i) => `<text x="122" y="${y + i * 36}" font-size="28" font-weight="500" fill="#1D2B44">${esc(t)}</text>`).join('');
+    y += h + 28;
+    return out;
+  }).join('');
+  const grid = Array.from({ length: 50 }, (_, i) => `<line x1="${i * 24}" y1="0" x2="${i * 24}" y2="675" stroke="#DDEAF4" stroke-width="2"/>`).join('')
+    + Array.from({ length: 29 }, (_, i) => `<line x1="0" y1="${i * 24}" x2="1200" y2="${i * 24}" stroke="#DDEAF4" stroke-width="2"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Zen Maru Gothic">
+<rect width="1200" height="675" fill="#F5FAFE"/>${grid}
+<rect width="1200" height="14" fill="${c}"/>
+${cfg.brandPrefix ? `<rect x="70" y="52" width="96" height="60" rx="12" fill="#fff" stroke="#1D2B44" stroke-width="4"/><text x="118" y="96" text-anchor="middle" font-size="36" font-weight="700" fill="#1D2B44">${esc(cfg.brandPrefix)}</text><text x="184" y="108" font-size="58" font-weight="700" fill="#1D2B44">${esc(cfg.brandMain)}</text>` : `<text x="70" y="108" font-size="76" font-weight="700" fill="#1D2B44">${esc(cfg.siteName)}</text>`}
+<text x="1130" y="108" text-anchor="end" font-size="40" font-weight="700" fill="#1D2B44">${esc(dt.short)}</text>
+<rect x="70" y="132" width="1060" height="6" fill="#1D2B44"/>
+<circle cx="102" cy="190" r="28" fill="${c}"/><text x="102" y="202" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">${idx + 1}</text>
+<rect x="146" y="170" width="${44 + subject.length * 28}" height="40" rx="20" fill="${tint}" stroke="${c}" stroke-width="3"/><text x="${146 + (44 + subject.length * 28) / 2}" y="199" text-anchor="middle" font-size="25" font-weight="700" fill="${c}">${esc(subject)}</text>
+<circle cx="1010" cy="240" r="98" fill="${tint}" stroke="${c}" stroke-width="4"/>
+${hero(n, 1010, 240, 150)}
+${titleSvg}
+${bullets}
+</svg>`;
+}
+
+export async function renderNewsCards(a, cfg, outDir) {
+  await ensureFonts();
+  fs.mkdirSync(outDir, { recursive: true });
+  for (let i = 0; i < a.news.length; i++) {
+    const resvg = new Resvg(newsCardSvg(a, cfg, i), {
+      font: { fontFiles: Object.keys(FONTS).map((f) => path.join(FONT_DIR, f)), loadSystemFonts: false, defaultFontFamily: 'Zen Maru Gothic' },
+    });
+    fs.writeFileSync(path.join(outDir, `${a.date}-${i + 1}.png`), resvg.render().asPng());
+  }
 }
