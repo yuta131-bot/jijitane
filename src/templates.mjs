@@ -63,8 +63,10 @@ function sidebar(cfg, recent) {
   const base = baseOf(cfg);
   const xUrl = cfg.xHandle ? `https://x.com/${cfg.xHandle}` : 'https://x.com/';
   return `<aside class="side">
-  <section class="box follow-box"><b>毎朝7時半に X で配信中</b><p>その日の3本とクイズが届きます。</p>
+  <section class="box follow-box"><b>X・Instagram・Threads で配信中</b><p>毎朝7時半に、その日の3本とクイズが届きます。</p>
     <a class="btn" href="${esc(xUrl)}" target="_blank" rel="noopener">Xでフォロー</a>
+    ${cfg.instagramHandle ? `<a class="btn btn-ig" href="https://www.instagram.com/${esc(cfg.instagramHandle)}/" target="_blank" rel="noopener">Instagramでフォロー</a>` : ''}
+    ${cfg.threadsHandle ? `<a class="btn btn-th" href="https://www.threads.com/@${esc(cfg.threadsHandle)}" target="_blank" rel="noopener">Threadsでフォロー</a>` : ''}
     ${cfg.lineUrl ? `<a class="btn btn-line" href="${lineGoHref(base, 'side')}" target="_blank" rel="noopener">LINEで受け取る</a>` : ''}</section>
   ${getFukabori().length ? `<section class="box"><h4>深掘り</h4><ul class="side-list">${getFukabori().slice(0, 3).map((f) => `<li><a href="${base}/fukabori/${f.id}.html"><span>${jpDate(f.date).short}</span>${inline(f.title)}</a></li>`).join('')}</ul><a class="more" href="${base}/fukabori/">深掘り一覧を見る →</a></section>` : ''}
   ${cfg.matomeLinks ? `<section class="box mt-side"><h4>入試の時事対策</h4>${cfg.matomeLinks.map(([u, t]) => `<a href="${base}${u}">${esc(t)}</a>`).join('')}</section>` : ''}

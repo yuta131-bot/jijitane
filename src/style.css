@@ -185,6 +185,8 @@ h3{font-size:18px;font-weight:900;margin:18px 0 6px}
 .follow-box p{color:#1D2B44}
 .btn{display:block;text-align:center;background:#1D2B44;color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:8px 14px;margin-top:6px}
 .btn-line{background:#06C755}
+.btn-ig{background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF)}
+.btn-th{background:#000}
 .subj-links{display:flex;gap:8px;flex-wrap:wrap}
 .subj-links a{text-decoration:none;font-weight:900;border:2px solid var(--c);color:var(--c);border-radius:999px;padding:2px 14px}
 .side-list{list-style:none;margin:0;padding:0}
