@@ -146,6 +146,18 @@ jobs:
             echo "- 直したあと、Actions →「公開とX投稿」→「Run workflow」で「時刻に関係なく今日の号を投稿する」にチェックを入れて実行すると、まだの分だけ投稿します。"; \
             echo; echo "くわしいエラー：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > body.txt
           gh issue create --title "⚠️ Threads / Instagram への投稿に失敗しました（$D）" --body-file body.txt
+      - name: 深掘りを X と Threads に投稿
+        id: fkpost
+        if: always()
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          FORCE_POST: ${{ inputs.force_post }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: node scripts/post-fukabori.mjs
       - name: 投稿の記録を残す
         if: always()
         run: |
