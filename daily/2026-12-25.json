@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-25",
+ "recorded_at": "2026-12-25T06:03:10.469Z",
+ "errors": {
+  "youtube": "キーまたはハンドルなし"
+ },
+ "alerts": [],
+ "pv": {
+  "date": "2026-12-24",
+  "pageviews": 34,
+  "visits": 23,
+  "jp": {
+   "pageviews": 15,
+   "visits": 7
+  }
+ },
+ "countries": [
+  {
+   "country": "JP",
+   "pageviews": 15
+  },
+  {
+   "country": "US",
+   "pageviews": 14
+  },
+  {
+   "country": "CN",
+   "pageviews": 5
+  }
+ ],
+ "followers": {
+  "x": 13,
+  "threads": 11,
+  "instagram": 133,
+  "line": 10
+ }
+}
