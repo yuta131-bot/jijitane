@@ -1,0 +1,99 @@
+{
+ "id": "chiho-jichi-chiji",
+ "date": "2027-01-01",
+ "title": "{知事|ちじ}と{議会|ぎかい}は、どうちがうの？{意見|いけん}が{合|あ}わないときはどうなる？",
+ "short_title": "知事と議会、意見が合わないと？",
+ "lead": "12{月|がつ}27{日|にち}の{宮崎県知事選|みやざきけんちじせん}では、{元知事|もとちじ}の{東国原英夫|ひがしこくばるひでお}さんが{当選|とうせん}しました。{知事|ちじ}は{住民|じゅうみん}が{選挙|せんきょ}で{選|えら}びますが、{県|けん}には{住民|じゅうみん}が{選|えら}ぶ{議会|ぎかい}もあります。{知事|ちじ}と{議会|ぎかい}は、どんな{関係|かんけい}なのでしょう。{意見|いけん}が{合|あ}わないときのしくみまで、{見|み}ていきましょう。",
+ "subject": "社会（公民・地方自治）",
+ "subject_key": "shakai",
+ "from": {
+  "date": "2026-12-28",
+  "n": 1,
+  "title": "{宮崎県知事選|みやざきけんちじせん}、{東国原英夫|ひがしこくばるひでお}さんが{当選|とうせん}"
+ },
+ "sections": [
+  {
+   "h": "{知事|ちじ}になれるのは、どんな{人|ひと}？",
+   "p": [
+    "{知事|ちじ}を{決|き}めたのは、{宮崎県|みやざきけん}に{住|す}む{人|ひと}たちの{投票|とうひょう}です。{日本|にほん}では、{満|まん}18{歳|さい}{以上|いじょう}の{人|ひと}に{選挙権|せんきょけん}があります。{知事|ちじ}に{立候補|りっこうほ}できるのは、{満|まん}30{歳|さい}{以上|いじょう}の{人|ひと}です。{県議会議員|けんぎかいぎいん}は{満|まん}25{歳|さい}{以上|いじょう}なので、{知事|ちじ}のほうが{条件|じょうけん}が{高|たか}くなっています。",
+    "{知事|ちじ}の{任期|にんき}は==4{年|ねん}==です。{任期|にんき}が{終|お}わるたびに、{住民|じゅうみん}はまた{選挙|せんきょ}で{選|えら}びなおします。"
+   ]
+  },
+  {
+   "h": "{知事|ちじ}と{議会|ぎかい}は、{役目|やくめ}がちがう",
+   "svg": "<svg viewBox=\"0 0 360 330\">\n<defs><marker id=\"ar\" markerUnits=\"userSpaceOnUse\" markerWidth=\"16\" markerHeight=\"16\" refX=\"12\" refY=\"8\" orient=\"auto\"><path d=\"M0,0 L16,8 L0,16 z\" fill=\"#3F7FBF\"/></marker></defs>\n<text x=\"14\" y=\"26\" font-size=\"16\" font-weight=\"bold\" style=\"fill:var(--ink)\">知事と議会は、ならび立つ</text>\n<rect x=\"60\" y=\"40\" width=\"240\" height=\"66\" rx=\"12\" style=\"fill:var(--soft)\"/>\n<icon name=\"busts-in-silhouette\" x=\"72\" y=\"52\" width=\"42\"/>\n<text x=\"126\" y=\"72\" font-size=\"16\" font-weight=\"bold\" style=\"fill:var(--ink)\">住民（じゅうみん）</text>\n<text x=\"126\" y=\"94\" font-size=\"13\" style=\"fill:var(--muted)\">選挙権をもつ人</text>\n<line x1=\"120\" y1=\"110\" x2=\"92\" y2=\"154\" stroke=\"#3F7FBF\" stroke-width=\"4\" marker-end=\"url(#ar)\"/>\n<line x1=\"240\" y1=\"110\" x2=\"268\" y2=\"154\" stroke=\"#3F7FBF\" stroke-width=\"4\" marker-end=\"url(#ar)\"/>\n<text x=\"180\" y=\"138\" font-size=\"13\" text-anchor=\"middle\" style=\"fill:var(--ink)\">直接選ぶ</text>\n<rect x=\"14\" y=\"160\" width=\"160\" height=\"124\" rx=\"12\" style=\"fill:var(--card)\" stroke=\"#3F7FBF\" stroke-width=\"2\"/>\n<icon name=\"office-building\" x=\"74\" y=\"168\" width=\"40\"/>\n<text x=\"94\" y=\"228\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" style=\"fill:var(--ink)\">知事（ちじ）</text>\n<text x=\"94\" y=\"251\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">予算案をつくる</text>\n<text x=\"94\" y=\"271\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">仕事を進める</text>\n<rect x=\"186\" y=\"160\" width=\"160\" height=\"124\" rx=\"12\" style=\"fill:var(--card)\" stroke=\"#3F7FBF\" stroke-width=\"2\"/>\n<icon name=\"classical-building\" x=\"246\" y=\"168\" width=\"40\"/>\n<text x=\"266\" y=\"228\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" style=\"fill:var(--ink)\">議会（ぎかい）</text>\n<text x=\"266\" y=\"251\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">条例・予算を決める</text>\n<text x=\"266\" y=\"271\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">仕事を調べる</text>\n<text x=\"180\" y=\"312\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" style=\"fill:var(--ink)\">たがいにチェックし合う</text>\n</svg>",
+   "caption": "住民が知事と議会を別々に選び、たがいにチェックし合います。",
+   "p": [
+    "{国|くに}では、{内閣総理大臣|ないかくそうりだいじん}を{国会議員|こっかいぎいん}が{選|えら}びます。でも{県|けん}や{市|し}では、{知事|ちじ}も{議員|ぎいん}も=={住民|じゅうみん}が{別々|べつべつ}に{直接|ちょくせつ}{選|えら}びます==。",
+    "{知事|ちじ}は、{県|けん}の{予算|よさん}の{案|あん}をつくり、{決|き}まった{予算|よさん}を{使|つか}って{仕事|しごと}を{進|すす}めます。{議会|ぎかい}は、{条例|じょうれい}をつくったり{予算|よさん}を{決|き}めたりします。{知事|ちじ}が{出|だ}した{案|あん}でも、{議会|ぎかい}が{認|みと}めなければ{決|き}まりません。このように==おたがいをチェックし合う==のが、{地方自治|ちほうじち}のしくみです。"
+   ]
+  },
+  {
+   "h": "{意見|いけん}が{合|あ}わないとき、どうなる？",
+   "svg": "<svg viewBox=\"0 0 360 390\">\n<defs><marker id=\"ar\" markerUnits=\"userSpaceOnUse\" markerWidth=\"16\" markerHeight=\"16\" refX=\"12\" refY=\"8\" orient=\"auto\"><path d=\"M0,0 L16,8 L0,16 z\" fill=\"#3F7FBF\"/></marker></defs>\n<text x=\"14\" y=\"26\" font-size=\"16\" font-weight=\"bold\" style=\"fill:var(--ink)\">意見が合わないとき</text>\n<rect x=\"14\" y=\"40\" width=\"332\" height=\"66\" rx=\"10\" style=\"fill:var(--soft)\"/>\n<text x=\"180\" y=\"64\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" style=\"fill:var(--ink)\">議会が知事の不信任を議決</text>\n<text x=\"180\" y=\"88\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">出席者の4分の3以上が賛成</text>\n<line x1=\"180\" y1=\"110\" x2=\"180\" y2=\"132\" stroke=\"#3F7FBF\" stroke-width=\"4\" marker-end=\"url(#ar)\"/>\n<rect x=\"14\" y=\"136\" width=\"332\" height=\"42\" rx=\"10\" style=\"fill:var(--soft)\"/>\n<text x=\"180\" y=\"163\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" style=\"fill:var(--ink)\">知事は10日以内に決める</text>\n<line x1=\"94\" y1=\"182\" x2=\"94\" y2=\"204\" stroke=\"#3F7FBF\" stroke-width=\"4\" marker-end=\"url(#ar)\"/>\n<line x1=\"266\" y1=\"182\" x2=\"266\" y2=\"204\" stroke=\"#3F7FBF\" stroke-width=\"4\" marker-end=\"url(#ar)\"/>\n<rect x=\"14\" y=\"208\" width=\"160\" height=\"64\" rx=\"10\" style=\"fill:var(--card)\" stroke=\"#3F7FBF\" stroke-width=\"2\"/>\n<text x=\"94\" y=\"234\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" style=\"fill:var(--ink)\">議会を解散する</text>\n<text x=\"94\" y=\"256\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">議員の選挙へ</text>\n<rect x=\"186\" y=\"208\" width=\"160\" height=\"64\" rx=\"10\" style=\"fill:var(--card)\" stroke=\"#E5484D\" stroke-width=\"2\"/>\n<text x=\"266\" y=\"234\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" style=\"fill:var(--ink)\">解散しない</text>\n<text x=\"266\" y=\"256\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">知事は職を失う</text>\n<line x1=\"94\" y1=\"276\" x2=\"94\" y2=\"298\" stroke=\"#3F7FBF\" stroke-width=\"4\" marker-end=\"url(#ar)\"/>\n<line x1=\"266\" y1=\"276\" x2=\"266\" y2=\"298\" stroke=\"#3F7FBF\" stroke-width=\"4\" marker-end=\"url(#ar)\"/>\n<rect x=\"14\" y=\"302\" width=\"160\" height=\"78\" rx=\"10\" style=\"fill:var(--card)\" stroke=\"#3F7FBF\" stroke-width=\"2\"/>\n<text x=\"94\" y=\"326\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">新しい議会が</text>\n<text x=\"94\" y=\"346\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">また不信任にして</text>\n<text x=\"94\" y=\"366\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">過半数なら失職</text>\n<rect x=\"186\" y=\"302\" width=\"160\" height=\"78\" rx=\"10\" style=\"fill:var(--card)\" stroke=\"#E5484D\" stroke-width=\"2\"/>\n<text x=\"266\" y=\"332\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">住民が知事選挙で</text>\n<text x=\"266\" y=\"354\" font-size=\"14\" text-anchor=\"middle\" style=\"fill:var(--ink)\">新しい知事を選ぶ</text>\n</svg>",
+   "caption": "不信任のあとは、議会の解散か、知事の失職になります。",
+   "p": [
+    "{議会|ぎかい}は、{知事|ちじ}を{信頼|しんらい}できないと{考|かんが}えたとき、「{不信任|ふしんにん}」を{議決|ぎけつ}できます。{議員|ぎいん}の3{分|ぶん}の2{以上|いじょう}が{出席|しゅっせき}し、そのうち4{分|ぶん}の3{以上|いじょう}が{賛成|さんせい}したときだけ、{決|き}まります。",
+    "{不信任|ふしんにん}を{受|う}けた{知事|ちじ}は、==10{日|とおか}{以内|いない}に{議会|ぎかい}を{解散|かいさん}==できます。{解散|かいさん}しなければ、{知事|ちじ}は{職|しょく}を{失|うしな}います。{解散|かいさん}して{選挙|せんきょ}をしたあと、{新|あたら}しい{議会|ぎかい}がまた{不信任|ふしんにん}を{議決|ぎけつ}したときは、{議員|ぎいん}の{過半数|かはんすう}が{賛成|さんせい}すれば、{知事|ちじ}は{職|しょく}を{失|うしな}います。どちらになっても、{住民|じゅうみん}の{選挙|せんきょ}で{議員|ぎいん}か{知事|ちじ}を{選|えら}びなおすことになります。"
+   ]
+  },
+  {
+   "h": "{住民|じゅうみん}が{自分|じぶん}から{求|もと}められること",
+   "svg": "<svg viewBox=\"0 0 360 362\">\n<text x=\"14\" y=\"26\" font-size=\"16\" font-weight=\"bold\" style=\"fill:var(--ink)\">直接請求（ちょくせつせいきゅう）</text>\n<text x=\"14\" y=\"58\" font-size=\"14\" font-weight=\"bold\" style=\"fill:var(--ink)\">条例をつくる・かえる</text>\n<rect x=\"14\" y=\"68\" width=\"308\" height=\"18\" rx=\"4\" style=\"fill:var(--soft)\"/>\n<rect x=\"14\" y=\"68\" width=\"6.2\" height=\"18\" rx=\"4\" style=\"fill:var(--soc)\"/>\n<text x=\"28.2\" y=\"83\" font-size=\"14\" font-weight=\"bold\" style=\"fill:var(--ink)\">50分の1以上</text>\n<text x=\"14\" y=\"108\" font-size=\"13\" style=\"fill:var(--muted)\">請求先：知事</text>\n<text x=\"14\" y=\"142\" font-size=\"14\" font-weight=\"bold\" style=\"fill:var(--ink)\">議会をやめさせる（解散）</text>\n<rect x=\"14\" y=\"152\" width=\"308\" height=\"18\" rx=\"4\" style=\"fill:var(--soft)\"/>\n<rect x=\"14\" y=\"152\" width=\"102.7\" height=\"18\" rx=\"4\" style=\"fill:var(--soc)\"/>\n<text x=\"124.7\" y=\"167\" font-size=\"14\" font-weight=\"bold\" style=\"fill:var(--ink)\">3分の1以上</text>\n<text x=\"14\" y=\"192\" font-size=\"13\" style=\"fill:var(--muted)\">請求先：選挙管理委員会</text>\n<text x=\"14\" y=\"226\" font-size=\"14\" font-weight=\"bold\" style=\"fill:var(--ink)\">知事や議員をやめさせる（解職）</text>\n<rect x=\"14\" y=\"236\" width=\"308\" height=\"18\" rx=\"4\" style=\"fill:var(--soft)\"/>\n<rect x=\"14\" y=\"236\" width=\"102.7\" height=\"18\" rx=\"4\" style=\"fill:var(--soc)\"/>\n<text x=\"124.7\" y=\"251\" font-size=\"14\" font-weight=\"bold\" style=\"fill:var(--ink)\">3分の1以上</text>\n<text x=\"14\" y=\"276\" font-size=\"13\" style=\"fill:var(--muted)\">請求先：選挙管理委員会</text>\n<text x=\"14\" y=\"310\" font-size=\"13\" style=\"fill:var(--muted)\">どれも選挙権をもつ人の数に対する割合</text>\n<text x=\"14\" y=\"328\" font-size=\"13\" style=\"fill:var(--muted)\">（解散・解職は、有権者が40万人をこえる所は</text>\n<text x=\"14\" y=\"346\" font-size=\"13\" style=\"fill:var(--muted)\">計算がかわる）</text>\n</svg>",
+   "caption": "必要な署名の割合は、請求の種類で決まっています。",
+   "p": [
+    "{議会|ぎかい}と{知事|ちじ}だけでなく、{住民|じゅうみん}にも{直接|ちょくせつ}{求|もと}める{権利|けんり}があります。これを「{直接請求|ちょくせつせいきゅう}」といいます。{必要|ひつよう}な{数|かず}の{署名|しょめい}を{集|あつ}めて{出|だ}します。",
+    "{条例|じょうれい}をつくったり{変|か}えたりする{請求|せいきゅう}は、{選挙権|せんきょけん}をもつ{人|ひと}の=={50{分|ぶん}の1{以上|いじょう}==の{署名|しょめい}で{知事|ちじ}に{出|だ}します。{議会|ぎかい}の{解散|かいさん}や、{知事|ちじ}・{議員|ぎいん}をやめさせる「{解職|かいしょく}」は、{重|おも}いことなので=={3{分|ぶん}の1{以上|いじょう}==が{必要|ひつよう}です。{解散|かいさん}・{解職|かいしょく}の{請求|せいきゅう}は{選挙管理委員会|せんきょかんりいいんかい}に{出|だ}し、{住民|じゅうみん}の{投票|とうひょう}で{決|き}めます。"
+   ]
+  }
+ ],
+ "point": [
+  "{知事|ちじ}と{議会|ぎかい}の{議員|ぎいん}は、どちらも{住民|じゅうみん}が{直接|ちょくせつ}{選|えら}ぶ。{知事|ちじ}は{満|まん}30{歳|さい}{以上|いじょう}、{任期|にんき}は4{年|ねん}。",
+  "{議会|ぎかい}は{条例|じょうれい}と{予算|よさん}を{決|き}め、{知事|ちじ}は{予算案|よさんあん}をつくって{仕事|しごと}を{進|すす}める。",
+  "{議会|ぎかい}が{不信任|ふしんにん}を{議決|ぎけつ}すると、{知事|ちじ}は10{日|とおか}{以内|いない}に{議会|ぎかい}を{解散|かいさん}できる。しなければ{失職|しっしょく}する。",
+  "{直接請求|ちょくせつせいきゅう}：{条例|じょうれい}は{有権者|ゆうけんしゃ}の50{分|ぶん}の1、{解散|かいさん}・{解職|かいしょく}は3{分|ぶん}の1{以上|いじょう}の{署名|しょめい}。"
+ ],
+ "keywords": [
+  {
+   "term": "{二元代表制|にげんだいひょうせい}",
+   "desc": "{住民|じゅうみん}が{知事|ちじ}と{議員|ぎいん}を、それぞれ{直接|ちょくせつ}{選|えら}ぶしくみ。"
+  },
+  {
+   "term": "{不信任|ふしんにん}",
+   "desc": "{議会|ぎかい}が「{知事|ちじ}を{信頼|しんらい}できない」と{議決|ぎけつ}すること。"
+  },
+  {
+   "term": "{条例|じょうれい}",
+   "desc": "{県|けん}や{市|し}などが、{議会|ぎかい}の{議決|ぎけつ}でつくる、その{地域|ちいき}のきまり。"
+  },
+  {
+   "term": "{解職|かいしょく}",
+   "desc": "{住民|じゅうみん}の{請求|せいきゅう}で、{知事|ちじ}や{議員|ぎいん}をやめさせるかどうかを{投票|とうひょう}で{決|き}めること。"
+  }
+ ],
+ "quiz": {
+  "q": "{議会|ぎかい}の{解散|かいさん}を{求|もと}める{直接請求|ちょくせつせいきゅう}には、{選挙権|せんきょけん}をもつ{人|ひと}のどれだけの{署名|しょめい}が{必要|ひつよう}ですか。（{人数|にんずう}が{多|おお}い{地域|ちいき}の{特例|とくれい}は{除|のぞ}く）",
+  "choices": [
+   "50{分|ぶん}の1{以上|いじょう}",
+   "3{分|ぶん}の1{以上|いじょう}",
+   "2{分|ぶん}の1{以上|いじょう}"
+  ],
+  "answer": 1,
+  "a": "{正|ただ}しいのはBです。{議会|ぎかい}の{解散|かいさん}や{知事|ちじ}の{解職|かいしょく}は3{分|ぶん}の1{以上|いじょう}です。Aの50{分|ぶん}の1{以上|いじょう}は、{条例|じょうれい}をつくったり{変|か}えたりする{請求|せいきゅう}の{数|かず}です。",
+  "hint": "{重|おも}い{請求|せいきゅう}ほど、{必要|ひつよう}な{署名|しょめい}の{割合|わりあい}は{大|おお}きくなります。"
+ },
+ "sources": [
+  {
+   "title": "e-Gov法令検索「地方自治法」（第76条・第81条・第96条・第140条・第149条・第178条）",
+   "url": "https://laws.e-gov.go.jp/law/322AC0000000067"
+  },
+  {
+   "title": "総務省「選挙のなるほど（選挙権・被選挙権の年齢）」",
+   "url": "https://www.soumu.go.jp/senkyo/senkyo_s/naruhodo/naruhodo02.html"
+  },
+  {
+   "title": "総務省「直接請求制度」",
+   "url": "https://www.soumu.go.jp/main_sosiki/jichi_gyousei/bunken/chokusetsu_seikyu.html"
+  }
+ ]
+}
